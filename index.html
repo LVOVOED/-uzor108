@@ -451,6 +451,10 @@ header #contacts{margin-left:2px}
 .previewLine .select{display:block;flex:0 0 46%;margin:0}
 #previewQuality{padding-left:11px;font-size:13px;height:34px}
 @media(max-width:660px){#previewQuality{font-size:15px;height:39px}.previewLine .select{flex:0 0 49%}}
+
+#newCollection{display:flex;justify-content:center;align-items:center;color:var(--teal);background:var(--light);font-size:12px;line-height:1.2;border-radius:8px;width:100%;padding:8px 3px;margin:-4px 0 11px}
+#newCollection::after{content:"→";font-size:16px;margin-left:6px}
+#newCollection:hover{background:#d8eee9}
 </style>
 </head>
 <body>
@@ -482,7 +486,8 @@ header #contacts{margin-left:2px}
  <aside>
   <section>
    <div class="title"><h2>Параметры</h2><button id="reset" class="quiet" title="Вернуть начальные настройки построения"><i data-i="reset"></i>Сбросить</button></div>
-   <div class="modes"><button id="flatMode">Плоские · 183</button><button id="solidMode">Объёмные · 108</button></div>
+   <div class="modes"><button id="flatMode">Плоские · 291</button><button id="solidMode">Объёмные · 216</button></div>
+   <button id="newCollection" class="quiet"></button>
    <div class="shapeTitle"><label for="shape">Рисунок</label><label class="check" title="При смене рисунка сохранить число, угол и чудесное число"><input id="lockN" type="checkbox">Сохранить N</label></div>
    <div class="select"><i data-i="flower"></i><select id="shape" title="Выбрать способ построения и начальную палитру"></select><i data-i="down"></i></div>
    <div id="navigate3" hidden><button id="prev3" title="Предыдущий рисунок" aria-label="Предыдущий рисунок"><i data-i="down"></i></button><span id="group3"></span><button id="next3" title="Следующий рисунок" aria-label="Следующий рисунок"><i data-i="down"></i></button></div>
@@ -566,7 +571,9 @@ header #contacts{margin-left:2px}
   <p>В разделе «Цвета» выберите вид фона. Кнопка «Фон» меняет его цвет. Быстрый выбор цвета доступен также слева над рисунком. Для рисунка без фона и падающей тени включите «Прозрачный». Экспорт объёмных рисунков в формате PNG сохраняет выбранный ракурс. Для дальнейшего редактирования сохраните проект.</p>
   <p>В разделе «Камера и свет» выберите качество просмотра. Режим «Авто» учитывает размер экрана и скорость отрисовки. «Экономное» снижает нагрузку при просмотре. «Высокое» помогает рассмотреть мелкие детали. Во время поворота появляется быстрый набросок, после остановки программа уточняет освещение и отражения. При экспорте в PNG используются все детали модели независимо от режима просмотра.</p>
   <h3>Выберите способ построения</h3>
-  <p>Выберите «Плоские» для 183 узоров или «Объёмные» для 108 трёхмерных рисунков. Смена рисунка задаёт начальные числа и палитру выбранного алгоритма. Включите «Сохранить N», чтобы оставить своё число, угол и коэффициент. «Вариант» меняет геометрию и сохраняет цвета, число и способ построения.</p>
+  <p>Под переключателем разделов есть быстрый переход к новым рисункам. В «Объёмных» это модели № 109–216. В «Плоских» это отдельная группа «Гармония углов» с номерами от 1 до 108. Листайте рисунки стрелками под списком.</p>
+  <p>Для обеих коллекций программа рассчитывает синус, косинус, тангенс и котангенс угла Бога. Вместе с числом Бога, самим углом и чудесным числом они меняют координаты деталей. Ползунок «Ряды» управляет детализацией плоского узора. В объёмном режиме ведите пальцем или мышью вверх и вниз для наклона камеры, в стороны для поворота.</p>
+  <p>Выберите «Плоские» для 291 узора или «Объёмные» для 216 трёхмерных рисунков. Смена рисунка задаёт начальные числа и палитру выбранного алгоритма. Включите «Сохранить N», чтобы оставить своё число, угол и коэффициент. «Вариант» меняет геометрию и сохраняет цвета, число и способ построения.</p>
   <p>«Ряды» меняют количество слоёв или глубину ветвления. «Размах» задаёт ширину элементов или расстояния между ними. В «Калейдоскопе» узор также зависит от кода. Введите его вручную или нажмите на значок справа.</p>
   <h3>Узоры по трём параметрам</h3>
   <p>В первой группе 72 рисунка. После первых 20 идут 28 новых узоров, начиная с «Павлиньего мотылька», и 24 узора с отверстием. Для каждой вершины и каждой точки, задающей изгиб, программа заново вычисляет расстояние до центра и направление. Оба значения зависят от числа Бога N, угла шага и чудесного числа.</p>
@@ -608,7 +615,7 @@ header #contacts{margin-left:2px}
   <p>Для плоских узоров «Экспорт» сохраняет PNG для публикации или векторный SVG для печати. На компьютере нажмите «Сохранить PNG как…» или «Сохранить SVG как…» и укажите папку. Если браузер не поддерживает выбор пути, откроется ссылка с подсказкой.</p>
   <p>На телефоне нажмите «Подготовить PNG» или «Подготовить SVG». В окне «Рисунок готов» можно скачать файл или выбрать место через «Поделиться», если это меню доступно. Чтобы сохранить PNG через меню телефона, нажмите и удерживайте рисунок.</p>
   <p>Чтобы продолжить редактирование позже, выберите «Проект» → «Сохранить проект». Откройте сохранённый файл JSON через то же меню.</p>
-  <p class="shortcuts">Узор 108 · Версия 2.1<br>Ctrl + Z · Отменить &nbsp; &nbsp; Ctrl + Y · Повторить<br>Ctrl + S · Сохранить проект &nbsp; &nbsp; Ctrl + O · Открыть<br>Ctrl + E · Экспорт &nbsp; &nbsp; F1 · Справка</p>
+  <p class="shortcuts">Узор 108 · Версия 2.2<br>Ctrl + Z · Отменить &nbsp; &nbsp; Ctrl + Y · Повторить<br>Ctrl + S · Сохранить проект &nbsp; &nbsp; Ctrl + O · Открыть<br>Ctrl + E · Экспорт &nbsp; &nbsp; F1 · Справка</p>
  </div>
 </dialog>
 <dialog id="colorDialog" aria-label="Выбор цвета">
@@ -990,12 +997,17 @@ function artwork(s,guides=false,uid='art',pixels=1200){
  // the manual angle controls the direction of the one fractal sector.
  const heading=s.style>=firstFractal&&!isCurl(s.style)&&n===1?turn+step-w:turn;
  let field=rebuilt(s.style)?motifCoordinates(n,step,ratioOf(s)):null;
+ const harmonic=d.newFlat?createStudio().field(n,step,ratioOf(s)):null;
+ if(harmonic){
+  const {tone,s:sn,c:cs,x:tx,y:cx}=harmonic;
+  field=motifCoordinates(n,step*Math.exp(.55*tone+.15*sn-.12*cx),ratioOf(s)*Math.exp(.61*tone+.21*tx-.13*cs));
+ }
  const bias=field?.growth||0;
  const power=1+.70*Math.tanh((2*Math.log(ratioOf(s)/numbers[(d.id==='numberNet'?n:d.n)-1])+.18*bias)/.70);
  const R=t=>480*Math.pow(clamp(t,0,1),power);
  const q=t=>Math.round(t*1000)/1000;
  const pt=(r,t=0)=>[q(r*Math.sin(t*deg)),q(-r*Math.cos(t*deg))];
- const sw=(isLine(d)?Math.max(.05,s.line):s.line)*clamp(15/n,.26,1.14);
+ const sw=(isLine(d)||d.newFlat?Math.max(.05,s.line):s.line)*clamp(15/n,.26,1.14);
  const lw=x=>q(sw*x*(field?field.spread:1));
  const def=[],parts=[]; let body=parts,seq=0,bound=480;
  const id=()=>uid+'m'+(++seq);
@@ -1221,6 +1233,318 @@ function artwork(s,guides=false,uid='art',pixels=1200){
    parts.push('<g clip-path="url(#'+clip+')">');
  }
  let decoration='';
+ if(d.newFlat){
+  // All paths below, including their control points, are projected by the
+  // angular field at emission. Build one ornament and rotate it by the chosen step.
+  const {f2:j,v}=d, {PI,sin,cos,pow,abs}=Math,T=2*PI,rows=s.depth;
+  const pick=(...values)=>values[v], sign=[-1,1], wave=pick(1,3,2,4,5,6);
+  const g=harmonic.tone, sweep=pick(0,.16,-.2,.28,-.11,.37)+g*.23;
+  const span=s.span*.01*(1+.22*g), spread=u*span;
+  const angle=(r,x)=>spread*x+z*r;
+  const P=(r,x=0)=>pt(460*r,angle(r,x));
+  const spot=(r,x,k,col,stroke=null,l=2)=>dot(k*Math.min(1.1,10/n),col,stroke,l,460*r,angle(r,x));
+  const diamond=(r,t,h,x,y,ink,outline=p,weight=2)=>poly([P(r,x),P(h,x+y),P(t,x),P(h,x-y)],ink,outline,weight);
+  const petal=(r,t,x,y,ink,edge=p,weight=2,bend=0,cut=.61)=>{
+   const h=r+(t-r)*cut;
+   path('M'+P(r,x)+'C'+P(h,x-y+bend)+' '+P(t,x-y)+' '+P(t,x)+'C'+P(t,x+y)+' '+P(h,x+y+bend)+' '+P(r,x)+'Z',ink,edge,weight);
+  };
+  const many=(count,fn)=>{for(let i=0;i<count;i++)fn(i,i/Math.max(1,count-1))};
+  const points=(count,fn)=>Array.from({length:count+1},(_,i)=>fn(i/count,i));
+  const ink=[a,b,c,e,f,p],dark=pick(a,b,a,a,b,a),gold=pick(e,e,f,e,c,f);
+  const line=(ps,color,l=2)=>path('M'+ps.join('L'),null,color,l);
+  const stem=(p0,c1,c2,p1,color,l=2)=>path('M'+p0+'C'+c1+' '+c2+' '+p1,null,color,l);
+  const pin=(size)=>{
+   const r=size*(1+.12*g);
+   if(v===1||v===4)star(r*1.12,r*.81,step*.5,a,p,2);
+   dot(r,dark,gold,4);
+   if(v%2===0)star(r*.91,r*.37,z*.26,gold,p,1.1);
+   else rep(0,()=>diamond(.015,r*.002,r*.00136,0,.21,c,p,1.3));
+   dot(r*.38,p,e,2);dot(r*.2,v===3?e:b);
+  };
+  const loop=(fn,t0=0,t1=1,steps=48)=>points(steps,t=>fn(t0+(t1-t0)*t));
+  switch(j){
+  case 0:{ // Layered tepals, with different profiles at the crown.
+   for(let i=0;i<rows;i++){
+    const h=1-i*.67/rows,t=i%2?.5:0;
+    rep(t*step,()=>{
+     const side=pick(.41,.38,.63,.49,.65,.47);
+     const tip=pick(.98,.76,.89,.99,.71,.81);
+     const edge=sign.map(s=>'C'+P(.61*h,s*side+sweep)+' '+P(.85*h,s*side*1.45)+' '+P(h*tip,s*.24)+'Q'+P(h*.9,.07*s)+' '+P(h));
+     path('M'+P(.12)+edge[0]+'Q'+P(h*.9,.07)+' '+P(h*tip,.24)+'C'+P(.85*h,side*1.45)+' '+P(.61*h,side+sweep)+' '+P(.12)+'Z',[a,c,e,b,f,c][i],p,4);
+     petal(.12,h*tip,.01,.24,[b,a,c,f,b,e][i],gold,2,sweep*.4);
+     if(v%2)diamond(.16,h*.87,h*.48,0,.13,e);
+     else for(const s of sign)stem(P(.08),P(h*.42,s*.31),P(.72*h,s*.09),P(.86*h),p,2);
+     spot(.69*h,0,6+v,f);
+    });
+   }pin(77);break;
+  }
+  case 1:{ // Jewel cells in a polygonal lattice.
+   rep(0,()=>{
+    const cols=pick(2,1,3,2,2,3);
+    for(let i=0;i<rows;i++)for(let k=0;k<cols;k++){
+     const x=k/cols-.5,dx=1/cols,lo=.12+.82*i/rows;
+     const node=(q,t)=>P(lo+.82*q/rows+(.09*cos((x+t*dx)*PI*wave)),x+t*dx+sweep*q/rows);
+     const corners=[node(0,0),node(0,1),node(1,1),node(1,0)];
+     const mid=node(pick(.5,.27,.63,.7,.34,.49),.5);
+     for(let l=0;l<4;l++)poly([corners[l],corners[(l+1)%4],mid],ink[(i*2+l+k+v)%5],p,2);
+     if(v%2)poly([node(.41,.22),node(.21,.5),node(.51,.78),node(.8,.5)],a,f,1.7);
+    }
+   });pin(53);break;
+  }
+  case 2:{
+   rep(0,()=>{
+    const h=pick(.65,.74,.57,.8,.67,.73);
+    petal(.07,1,0,.64,a,p,4,sweep,h);petal(.12,.94,0,.51,c,e,3,sweep);
+    for(let s of sign)many(3*rows+1,(i,t)=>{
+     const y=.08+t*.49;
+     stem(P(y),P(y+.23,s*.07),P(y+.08,s*.25),P(y+.24,s*(.26+.13*t)+sweep*.32),i%3===0?f:p,2.5);
+    });
+    for(let l=0;l<3;l++){
+     const z=.055*l;
+     if(v===2||v===4)diamond(h-.24+z,h+.17-z,h,.02,.3-.08*l,[a,e,b][l],f);
+     else petal(h-.31+z,h+.18-z,.005,.36-.098*l,[a,e,b][l],p,2,0,.32);
+    }
+    spot(h,.01,13,p);spot(h,.01,6,a);
+    if(v%2)for(let s of sign)many(rows,(i,t)=>spot(.5+t*.26,.41*s,9-i,e,a));
+   });pin(72);break;
+  }
+  case 3:{
+   rep(0,()=>{
+    const turns=1+.33*rows+.13*wave;
+    const curl=(t,x,s)=>{
+     const m=(1-t)**.86,w=T*turns*t;
+     return P(.61-.43*m*cos(w)+x*.049*m,s*((v%2?.21:0)+m*(sin(w)*pick(.43,.26,.49,.24,.41,.29)+x*.061))+sweep*t);
+    };
+    for(let s of v%2?sign:[1]){
+     const shape=loop(t=>curl(t,0,s),0,1,105);
+     line(shape,a,28);line(shape,v===2?e:c,21);line(shape,p,4);
+     many(5+rows,(i,t)=>{
+      const h=.95*t, k=1-h;
+      const A=curl(h,0,s),B=curl(h+.038,0,s),C=curl(h+.018,1.9*k+.89,s);
+      poly([A,C,B],i%2?e:b,a,1.4);
+     });
+     spot(.61,(v%2?.21:0)*s+sweep,14,e,a,3);
+    }
+    if(v===0||v>3)diamond(.39,1,.77,.5,.104,b,e);
+   });pin(65);break;
+  }
+  case 4:{
+   const layers=4+4*rows;
+   rep(0,()=>{
+    many(layers,(i,t)=>{
+     const start=.07+.33*t,hi=1-.27*t,wing=(.34+.44*t),r=pick(.61,.46,.78,.52,.32,.82);
+     let key='M'+P(start,-.33*t);
+     for(let s of sign){
+      const goal=s<0?P(hi,sweep*t):P(start,-.33*t);
+      key+='C'+P(s<0?r:hi,wing*s)+' '+P(s<0?hi:r,s*wing+t*sweep)+' '+goal;
+     }
+     path(key,null,[a,b,c,e][Math.floor(3.99*t)],1.95);
+    });
+    if(v%2)many(rows,(i,t)=>diamond(.12,1-.25*t,.64,.5,.22-.14*t,null,dark,2.1));
+   });pin(49);break;
+  }
+  case 5:{
+   if(v%2)dot(449,dark,e,7);
+   rep(0,()=>{
+    const arch=(lo,hi,x,y,color,edge)=>{
+     const r=lo+(hi-lo)*pick(.45,.69,.76,.5,.62,.74);
+     path('M'+P(lo,x)+'L'+P(r,x-y)+'C'+P(hi,x-y*1.6)+' '+P(.83*hi,x-.08)+' '+P(hi,x)+'C'+P(.83*hi,x+.08)+' '+P(hi,x+y*1.6)+' '+P(r,x+y)+'Z',color,edge,3);
+    };
+    arch(.14,1,0,.44,a,gold);arch(.19,.94,0,.361,c,p);
+    for(let i=0;i<rows;i++){
+     const t=i/rows;
+     arch(.21+.17*t,.85-.31*t,0,.29-.15*t,ink[(i+v+1)%5],i%2?e:f);
+    }
+    for(let s of sign){
+     petal(.31,.64,.36*s,.096,e,a,2,-s*.18);
+     spot(.71,s*.27,9,f,a);
+    }
+    if(v===3||v===4)diamond(.16,.83,.54,.5,.16,e,a,3);
+   });pin(96);break;
+  }
+  case 6:{
+   rep(0,()=>{
+    const stalk=t=>P(.09+.84*t,sweep*sin(t*PI));
+    line(loop(stalk),a,9);
+    for(const s of sign)many(rows+1,(i,t)=>{
+     const h=.12+.56*t,r=h+.23,y=s*(.35-.11*t),x=sweep*sin(t*PI);
+     const tip=P(r,x+y),root=stalk(.07+.6*t);
+     path('M'+root+'Q'+P(h,x+y)+' '+tip+'Q'+P(r+.12,x+.07*s)+' '+root+'Z',s<0?c:b,a,3);
+     stem(root,P(h+.11,x),P(r,x+y*.74),tip,f,2);
+     if(v>2)spot(r,x+y,10,e,a);
+     if(v===5||v===2)spot(r+.056,x+y*.78,6,f,b);
+    });
+    petal(.73,1,0,.17,e,a,3,-sweep*.39);
+    if(v%2===0)diamond(.73,.96,.84,0,.065,f,a);
+   });pin(61);break;
+  }
+  case 7:{
+   rep(0,()=>{
+    for(let s of sign){
+     const h=pick(.95,.69,.88,.99,.87,.79);
+     const root=P(.33),tip=P(h,s*.41);
+     path('M'+root+'Q'+P(.49,s*.52)+' '+tip+'C'+P(.7,s*.31)+' '+P(.89,s*.04)+' '+root+'Z',c,a,5);
+     many(rows,(i,t)=>stem(root,P(.64,s*(.1+.38*t)),P(.76,s*.31),tip,[p,e,b][i%3],3));
+     if(v!==1)petal(.18,.54,s*.22,.21,b,a,3,s*.16);
+     spot(.65,.27*s,19,e,a);spot(.65,.27*s,10,a,p);
+    }
+    petal(.19,.9,0,v%2?.19:.11,dark,gold,3,sweep*.21);
+    diamond(.1,.38,.18,0,.2,e,a);spot(.78,0,6,p);
+    if(v===1||v===4)for(let s of sign)petal(.72,.98,s*.11,.079,f,b,2,s*.04);
+   });pin(60);break;
+  }
+  case 8:{
+   rep(0,()=>{
+    const sides=pick(2,3,1,3,2,4),h=pick(.51,.63,.47,.78,.61,.68);
+    for(let i=0;i<rows;i++){
+     const r=.09+.82*i/rows;
+     const strip=(t,k)=>P(r+.079*(k%2?wave*.29:-.53),t-.5+sweep*i/rows);
+     const q=points(2*sides,strip);
+     const r2=points(2*sides,(t,k)=>P(r+.7/rows+.079*(k%2?wave*.29:-.53),t-.5+sweep*i/rows));
+     poly([...q,...r2.reverse()],[a,c,e,f,b,e][i],a,2);
+    }
+    diamond(.09,1,h,0,.24,dark,p,3);
+    diamond(.12,.95,h,0,.17,e,p);
+    diamond(.31,.81,h,0,.115,c,a);
+    if(v%2)diamond(.42,.71,h,0,.07,f,a);
+   });pin(67);break;
+  }
+  case 9:{
+   dot(455,a,f,6);dot(443,b,e,2);dot(391,a,f,2);
+   rep(0,()=>{
+    const h=pick(.66,.58,.73,.61,.53,.72),r=pick(72,92,60,88,66,51);
+    const orbit=t=>P(.24+.68*t,.31*sin(T*t*wave*.5)+sweep);
+    line(loop(orbit),f,2);
+    for(let i=rows;i>0;i--)spot(h,0,r+i*13,null,[e,p,c][i%3],2.6);
+    spot(h,0,r,c,p,4);
+    if(v%2===0)spot(h,-.04,r*.84,b);
+    spot(h,.03,r*.68,e);spot(h+.03,.07,r*.51,f);
+    if(v>2)spot(h+.068,.057,r*.38,a);
+    many(rows+3,(i,t)=>spot(.37+t*.53,.44+sweep*t,3+10*t,i%2?c:f,p,1));
+    diamond(.66,.92,.84,.47,.09,e);
+   });pin(111);break;
+  }
+  case 10:{
+   const strands=rows+1,turns=pick(1,1.5,2,2.5,3,3.5);
+   for(let i=0;i<strands;i++)rep(i*step/strands,()=>{
+    const weave=t=>P(.57+.38*cos(t*T),t*turns+.34*sin(T*t)*sweep);
+    const width=pick(42,25,31,21,33,19)*3/(strands+1);
+    const sketch=loop(weave,0,1,120);
+    line(sketch,a,width+6);line(sketch,ink[(i+v)%4+1],width);line(sketch,p,2);
+   });
+   rep(0,()=>{petal(.17,.43,0,.18,a,f);spot(.35,0,10,e)});
+   pin(78);break;
+  }
+  case 11:{
+   rep(0,()=>{
+    const rod=(a0,b0,c0,l)=>{line([a0,b0],dark,l+4);line([a0,b0],c0,l)};
+    rod(P(.12),P(.94),c,9);
+    for(let s of sign)many(rows+1,(i,t)=>{
+     const r=.21+.51*t,y=s*(.39-.23*t),h=.19+.08*cos(PI*wave*t);
+     rod(P(r),P(r+h,y),f,6);
+     if(v%2===1||i%2===0){
+      rod(P(r+h*.55,y*.64),P(r+h*.5,y*1.18),e,4);
+      rod(P(r+h*.55,y*.64),P(r+h*1.28,y*.46),e,4);
+     }
+     if(v>=3)spot(r+h,y,9,p,b,4);
+    });
+    diamond(.75,1,.89,0,.17,ink[v],a,4);diamond(.84,.96,.89,0,.06,e,dark);
+    if(v===1||v===4)diamond(.09,.61,.34,.5,.24,c,p,3);
+   });pin(81);break;
+  }
+  case 12:{
+   rep(0,()=>{
+    for(let s of sign){
+     stem(P(.12),P(.38,-s*.16),P(.43,s*.56),P(.68,s*.42),b,9);
+     petal(.38,.74,s*.31,.135,c,b,3,s*.19);
+     petal(.28,.57,s*.4,.09,f,a,2,-s*.21);
+     spot(.7,s*.43,11,e,b);
+    }
+    for(let i=0;i<rows;i++){
+     const h=1-.31*i/rows,x=.38-.19*i/rows,lo=.37+.17*i/rows;
+     const pet=points(32,t=>P(h-.14*(2*t-1)**2-.094*abs(sin(PI*wave*t)),x*(2*t-1)));
+     path('M'+P(lo)+'Q'+P(.6,-x*1.26)+' '+pet[0]+'L'+pet.slice(1).join('L')+'Q'+P(.6,x*1.26)+' '+P(lo)+'Z',ink[(i+v)%5],i%2?e:p,3);
+    }
+    petal(.31,.72,0,.11,e,dark,2);spot(.65,0,10,p);
+    diamond(.07,.4,.25,0,.15,c,e,3);
+   });pin(62);break;
+  }
+  case 13:{
+   const m=rows*2+1,cols=pick(2,3,1,4,2,3);
+   rep(0,()=>{
+    const node=(k,i)=>{
+     const t=i/m,x=k/cols;
+     return P(.16+.812*t+.022*sin(PI*x*wave),x-.5+.17*sin(T*t*wave*.5)+t*(.6+sweep*3));
+    };
+    for(let i=0;i<m;i++)for(let k=0;k<cols;k++){
+     const p0=node(k,i),p1=node(k+1,i),p2=node(k+1,i+1),p3=node(k,i+1);
+     const fill=ink[(i+2*k+v)%5];
+     if(v===0||v===4||v===2)poly([p0,p1,p2,p3],fill,p,2);
+     else{poly([p0,p1,p2],fill,p,2);poly([p2,p3,p0],ink[(2*i+k+2)%5],p,2)}
+    }
+   });pin(84);break;
+  }
+  case 14:{
+   rep(0,()=>{
+    const h=pick(.32,.43,.24,.5,.21,.46),m=rows+1;
+    for(let i=0;i<m;i++){
+     const t=i/m,lo=.1+h*t,hi=.99-.37*t;
+     const x=.46-.3*t,bend=sweep*t;
+     const motif='M'+P(lo,bend)+'C'+P(.34,-x*1.66)+' '+P(.84,-x*1.46)+' '+P(hi,bend)+'C'+P(.85,x*pick(.22,1.4,.71,1.1,.32,1.76))+' '+P(.4,x*.85)+' '+P(lo,bend)+'Z';
+     path(motif,ink[(i+v)%5],p,3.5);
+    }
+    const necklace=t=>P(.19+.68*t,.42*sin(PI*t)+sweep);
+    line(loop(necklace),a,5);
+    many(3*rows+3,(i,t)=>spot(.19+.68*t,.42*sin(PI*t)+sweep,5+7*sin(t*PI),i%3?f:e,a));
+    if(v===2||v===5)diamond(.3,.96,.66,-.43,.14,dark,gold,3);
+   });pin(76);break;
+  }
+  case 15:{
+   const h=pick(.47,.58,.44,.61,.72,.39);
+   if(v===0||v===4)star(437,296,step*.5,a,f,3);
+   rep(0,()=>{
+    diamond(.16,1,h,0,.47,dark,e,5);
+    for(let s of sign){
+     poly([P(.13),P(h,s*.39),P(.94),P(h+.08,s*.21)],s===1?e:c,p,3);
+     for(let i=0;i<rows;i++){
+      const t=i/rows;
+      line([P(.22+t*.16,s*.05),P(h,s*(.1+.27*t)),P(.94-.17*t,s*.017)],i%2?p:f,2.5);
+     }
+     if(v%2)petal(.38,.79,.43*s,.09,e,dark,2,s*.13);
+    }
+    diamond(.24,.89,h,0,pick(.12,.07,.15,.2,.18,.11),ink[(v+2)%5],p,3);
+    spot(h,0,14,gold,a);spot(h,0,6,p);
+   });pin(113);break;
+  }
+  case 16:{
+   rep(0,()=>{
+    const h=pick(.61,.77,.8,.69,.72,.87);
+    for(let s of sign){
+     const shape=t=>'M'+P(.12+t*.17)+'C'+P(.54,s*.1)+' '+P(h,s*.67)+' '+P(.94-.32*t,s*.24)+'C'+P(1.03-.36*t,s*.04)+' '+P(.7,0)+' '+P(h-.2*t,0)+'Q'+P(.43,s*(.37-.35*t))+' '+P(.12+t*.17)+'Z';
+     for(let i=0;i<rows;i++)path(shape(i/rows),ink[(v+i)%5],p,3);
+     spot(.77,.205*s,12,f,a,2);
+     if(v%2===1)stem(P(.16),P(.27,.51*s),P(.61,.51*s),P(.83,.42*s),gold,6);
+    }
+    if(v===2||v===5)diamond(.21,.99,.7,0,.081,e,a,3);
+    else petal(.21,h,0,.13,e,a,3);
+   });pin(74);break;
+  }
+  case 17:{
+   rep(0,()=>{
+    const bands=2*rows+2;
+    const edge=(t,x)=>P(.16+.82*t-.18*x*x*t,x*.41+.25*sin(PI*t*wave)+sweep*t*t*3);
+    for(let i=0;i<bands;i++){
+     const x=i*2/bands-1;
+     const cord=[...loop(t=>edge(t,x)),...loop(t=>edge(1-t,x+2/bands))];
+     poly(cord,ink[(v+i)%5],p,1.8);
+    }
+    for(let i=0;i<rows;i++){
+     const pt0=edge(.81+.046*i,.7-.21*i);disc(...pt0,9-i,f,dark,2);
+    }
+   });pin(80);break;
+  }
+  }
+ }else
  switch(d.id){
  // Each of these constructions has only one source of coordinates.
  case 'swallowtail':case 'lapisArc':case 'tidalFoam':case 'mintIce':
@@ -5316,6 +5640,78 @@ collections3.forEach(([group,...names],family)=>{
  });
 });
 
+// 2.2. Append-only project IDs. The volume number is independent of the flat list.
+const newSolid=designs.length;
+const additions3=[
+ ['Веера','Перо жар-птицы','Веер императрицы','Шёлковый гребень','Глаз павлина','Крылатый веер','Золотые опахала'],
+ ['Глубины моря','Рифовый гребешок','Лунная устрица','Раковина зари','Сад актиний','Песчаная звезда','Подводные флейты'],
+ ['Живые ленты','Ленточный вихрь','Знак шелкопряда','Лента Мёбиуса','Карусель ветра','Винтовой тоннель','Атласный бант'],
+ ['Диадемы','Царские лилии','Княжеская корона','Огни карнавала','Венец царевны','Корона маяка','Зимнее царство'],
+ ['Астролябии','Армиллярный шар','Танец спутников','Спутные эллипсы','Солнечный парус','Лунный меридиан','Сдвиг орбит'],
+ ['Складки','Бумажный журавль','Волшебный сгиб','Складчатый ирис','Оригами солнца','Горные вершины','Ярусный веер'],
+ ['Светильники','Гранатовый фонарь','Лампа странника','Фонарь пагоды','Шатёр султана','Полуночный свет','Огонь минарета'],
+ ['Морские узлы','Узел моряка','Восьмилопастник','Спиральная вязь','Узел штурмана','Цепь жемчужин','Плетёный пояс'],
+ ['Фонтаны','Струи кристалла','Танец капель','Брызги прилива','Висячие сады','Фонтан желаний','Хоровод дождя'],
+ ['Броши','Очарование весны','Капли смолы','Старинная камея','Подвески ночи','Цепь медальонов','Бархатный бант'],
+ ['Своды','Каскад арок','Колоннада звёзд','Небесный шатёр','Звёздная аркада','Мосты Венеции','Зал отражений'],
+ ['Раковины времени','Завиток наутилуса','Парные раковины','Улитка рассвета','Кометный шлейф','Часовая спираль','Малые галактики'],
+ ['Витражи','Клевер собора','Стрельчатая роза','Зеркало пруда','Арлекин','Цветные стёкла','Восточная звезда'],
+ ['Точёные формы','Песочные часы','Рюмка заката','Дворцовый кубок','Медовая капля','Двойная ваза','Северное веретено'],
+ ['Шестерёнки','Ключ часовщика','Турбийон','Механика неба','Крыльчатка','Заводное колесо','Кольцо балансира'],
+ ['Бабочки','Крылья махаона','Ночная совка','Бабочки рассвета','Крылья стрекоз','Парусники','Порхание мотыльков'],
+ ['Лес самоцветов','Хрустальный бонсай','Коралловый сад','Рубиновые почки','Роща топазов','Шишки на ветру','Рога оленя'],
+ ['Солнечный ветер','Пламя планеты','Сияние полюса','Солнечные часы','Драконьи хвосты','Языки костра','Космический шторм']
+];
+const counts22=[[9,7,12,11,6,15],[8,5,11,16,5,9],[7,9,5,12,6,4],[10,8,13,7,12,16],[6,9,7,5,10,8],[8,5,11,14,7,12],
+ [9,6,8,11,12,7],[6,7,10,8,13,9],[8,13,9,7,12,6],[9,12,6,11,8,5],[7,10,6,12,8,9],[5,8,11,7,12,6],
+ [8,12,6,9,14,7],[8,7,12,10,6,9],[9,6,12,8,10,7],[5,7,9,6,4,8],[6,8,10,5,9,7],[11,14,8,7,9,12]];
+const start22=collections3.length;
+additions3.forEach(([group,...names],j)=>{
+ const family=start22+j;
+ collections3.push([group,...names]);
+ names.forEach((name,v)=>{
+  const idx=designs.length-solidStart,pal=[10,4,3,12,9,7,6,15,0,16,2,11,1,14,8,17,13,5][(7*j+5*v+Math.floor(j/3))%18];
+  const colors=finishes3[pal],n=counts22[j][v];
+  const tilt=[3,4,6,8,10,13].includes(j)?[55,62,48,58,45,65][v]:[29,16,34,22,36,24][v];
+  designs.push({id:'studio'+idx,solid:true,group,name,family,v,idx,n,tilt,az:[9,-16,0,15,-6,19][v],bg:colors[6],colors:colors.slice(0,6),pal:metalPalettes[pal].name,depth:1,maxDepth:1});
+ });
+});
+
+const flatStart=designs.length,volumeCount=flatStart-solidStart;
+const flatNames=[
+ ['Посольский ирис','Знак василька','Салют георгинов','Персидский лотос','Сад огней','Лепестки рассвета'],
+ ['Янтарные соты','Ключи от замка','Полярный алмаз','Крылья льда','Золотые наконечники','Кристалл мозаики'],
+ ['Оперение совы','Ажурный хвост','Лазурное перо','Пёстрый веер','Око пустыни','Письмо жар-птицы'],
+ ['Усики винограда','Завитки папируса','Голова волны','Вьюнок ветра','Морские коньки','Водоворот звёзд'],
+ ['Шёлковая нить','Струны арфы','Фарфоровая сетка','Кружево зари','Линии прилива','Роза гильоше'],
+ ['Стекло мечети','Восточная арка','Арки сада','Ночной гобелен','Врата весны','Купола Востока'],
+ ['Лесное пламя','Стрелки сосны','Крона ясеня','Золотой лавр','Веточки хмеля','Кисть смородины'],
+ ['Танец ласточек','Золотые рыбки','Печать стрекозы','Синие мотыльки','Птицы и звёзды','Карнавал масок'],
+ ['Кресты ветра','Зигзаг зари','Зеркало гор','Замок ромбов','Треугольный пояс','Пряжка звезды'],
+ ['Созвездие росы','Лунный камень','Полуденная тень','Ход планет','Дуга кометы','Карта затмений'],
+ ['Косы красавицы','Звёздный виток','Кольца ясности','Петли дождя','Круговорот огня','Узы зари'],
+ ['Коралл инея','Сквозная звезда','Снежные кристаллы','Чертог метели','Гроздь мороза','Зимняя вязь'],
+ ['Тюльпаны Изника','Сказочный мак','Огни жасмина','Пионовая роспись','Кувшинки у пруда','Сны гвоздики'],
+ ['Шахматный вихрь','Колесо ветров','Витая эмаль','Радужная турбина','Змейки','Мозаичный прилив'],
+ ['Рог луны','Ряды жемчуга','Морские фонарики','Цепочки капель','Ленты тумана','Круги на песке'],
+ ['Маска солнца','Резьба лучей','Пламенный знак','Медный закат','Печать утра','Ветер зенита'],
+ ['Плетение лозы','Кружевные сердца','Волны шёлка','Капли востока','Лебединое озеро','Герб лилии'],
+ ['Песни радуги','Северная комета','Цветной серпантин','Лучи маяка','Вечерняя волна','Фейерверк света']
+];
+const inks22=[
+ '182949 184f68 198f94 e1a346 f6db9e fff9e6','401535 852855 d8616e f8a849 f7dcac fff6ed',
+ '1d254c 303f8d 6879c1 ce8f44 b5dadd fdf4db','212f32 155749 57a575 c8873b e8c690 fdf8ec',
+ '331e52 64417a bf5582 d99c4c e9bdc9 fff1df','112935 196487 56bcbc dd6548 f4bf5b fff7e3',
+ '341d31 8e3328 d06339 cd9841 f1d1a7 fff9ea','1e3652 426197 669aaf 998ccc badfdc f7fbff',
+ '2c1d45 54358a 9276be 289999 f7c263 fff9eb','182c38 295365 428f90 aabe7c ddb461 fdf6dc',
+ '1c2349 304069 4595ae c05053 f0b148 fcf2d5','382844 78344a b77c86 778760 ebc379 fbf3dc'
+].map(row=>row.split(' ').map(c=>'#'+c));
+flatNames.forEach((row,f2)=>row.forEach((name,v)=>{
+ const index=f2*6+v,colors=inks22[(7*f2+5*v+Math.floor(f2/4))%inks22.length];
+ designs.push({id:'harmony'+index,newFlat:true,f2,v,name,pal:name,n:counts22[(f2+3)%18][(v+2)%6],colors,depth:3,maxDepth:6});
+}));
+const flatIds=designs.map((_,i)=>i).filter(i=>!isSolid(i));
+
 // Standalone generator and CPU rasterizer. No assets, network or WebGL needed.
 function createStudio(){
  const {PI,sin,cos,tan,pow,exp,sqrt,hypot,abs,min,max,floor,ceil,round}=Math,T=2*PI,D=PI/180;
@@ -5324,7 +5720,9 @@ function createStudio(){
   const a=angle*D,s=sin(a),c=cos(a),t=abs(c)<1e-12?null:tan(a),q=abs(s)<1e-12?null:c/s;
   // At a pole use the positive one-sided bound of u / (1 + |u|).
   const x=t==null?1:t/(1+abs(t)),y=q==null?1:q/(1+abs(q));
-  return {n,a,k,s,c,t,q,x,y,p:a*(.22*s+.09*c+.19*x-.08*y)/k,
+  // Bounded angular displacement shared by the two additional collections.
+  const tone=.21*(n-8)/(n+8)+.18*(a-PI/4)/(a+PI/4)+.24*(k-1.2)/(k+1.2)+.19*s-.13*c+.21*x-.16*y;
+  return {n,a,k,s,c,t,q,x,y,tone,p:a*(.22*s+.09*c+.19*x-.08*y)/k,
     w:(.69+.25*c+.21*x+.18*y)/sqrt(k),h:(.6+.26*s+.23*y+.1*x)*k};
  }
  const pol=(r,a,z=0)=>[r*cos(a),r*sin(a),z],z=h=>[0,0,h],add=(p,q)=>[p[0]+q[0],p[1]+q[1],p[2]+q[2]],sub=(p,q)=>[p[0]-q[0],p[1]-q[1],p[2]-q[2]],
@@ -5332,7 +5730,7 @@ function createStudio(){
  cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],unit=p=>mul(p,1/(sqrt(p[0]*p[0]+p[1]*p[1]+p[2]*p[2])||1)),up=(p,h)=>[p[0],p[1],p[2]+h],
  seq=(n,f)=>Array.from({length:n},(_,i)=>f(i)),e=u=>max(0,sin(PI*u)),Z=z(1);
  function model(o){
-  const {n:N,a:A,k:K,p:P,s:S,c:C,x:X,y:Y,w,h}=field(o.n,o.angle,o.k);
+  const {n:N,a:A,k:K,p:P,s:S,c:C,x:X,y:Y,w,h,tone}=field(o.n,o.angle,o.k);
   const W=cap(w,.54,1.45),H=cap(h,.42,2.4),R=T/max(3,N),B=R*W,phase=P*.64;
   const {family:F,v}=o,fast=!!o.fast,Q=(fast?.54:1)*min(1,sqrt(19/N)),Qn=(m,l=4)=>max(l,round(m*Q));
   // Positions and normals are interleaved. Indices and materials are shared per face.
@@ -5690,6 +6088,311 @@ function createStudio(){
     tube(3,u=>up(f(u,0),.005),u=>.016*(1-u*.8),18);
     if(!thin&&style!==3)for(let i=1;i<=4;i++)for(let j of [-1,1])tube(2,u=>up(f(i*.16+u*.15,j*u*.94),.005),.006,8);
    };
+   if(F>=15){
+    // A radial frame in the local tangent plane. Paths, surfaces and tiny
+    // settings share the same dependencies even away from the default angles.
+    const j=F-15,g=tone,arc=R*(1+.21*g),width=min(.79,.89*arc)*scale,amp=(.74+.26*U)*(1+.19*g);
+    const lobe=pick(1,3,2,5,4,6),sway=pick(-.18,.43,-.41,0,.27,.57)+.23*g;
+    const cut=pick(.59,.37,.81,.48,.29,.64),lip=pick(3,4,3,3,4,3),fac=pick(0,8,10,0,6,12);
+    const socket=(size=.32,at=.24)=>jewel(pick(2,0,5,2,0,1),size*(1+.16*g),at*amp,fac,lip);
+    const wire=(m,fn,r=.024,l=42,loop=false)=>tube(m,fn,r,l,loop,r>.04?12:8);
+    const drop=(p,r,m=2,style=fac)=>style?gem(m,p,r,.95,style):ball(m,p,r);
+    const ends=[-1,1];
+    switch(j){
+    case 0: { // Fans. Fluted blades around the eye, with radial gold stringers.
+     repeat(a=>{
+      const x0=pick(.34,.13,.53,.22,.58,.12),len=2.28-x0;
+      const blade=(u,x)=>{
+       const r=x0+u*len,b=pow(e(u),cut)*(.4+u)*arc*pick(.5,.74,.36,.52,.89,.42);
+       const fold=cos(PI*x*(lobe+1));
+       return pol(r+.14*u*e(u)*fold,a+b*x+R*sway*u,amp*(.12+.26*e(u)+.12*x*x+.13*u*fold+.24*u*u*v/5));
+      };
+      sheet(v===1?2:0,blade,lip,.017,40,24);
+      for(let i=-lobe;i<=lobe;i++)wire(i===0?3:4,u=>up(blade(u*.995,i/(lobe+1)),.009),i===0?.024:.008,30);
+      const h=pick(.76,.36,.53,.7,.42,.84);
+      const p=up(blade(h,0),.065);
+      const r=min(width*.28,.215);
+      if(v!==2)mount(1,3,p,r,0,.51);
+      drop(up(p,r*.47),r*.67,v===2?0:2);
+      if(v===3||v===0||v===4)for(let s of ends)wire(3,u=>up(blade(.49+.42*u,s*.44*e(u)),.055),.015);
+      if(v===5||v===2)lance(2,z(.075),a+R*.5,.37,2.07,width*.29,.33,.33,3);
+     });socket(.4,.4);break;
+    }
+    case 1: { // Shells with scalloped folding lips and exposed pearls.
+     repeat(a=>{
+      const ribs=lobe+3,h=pick(.28,.56,.34,.48,.7,.19);
+      const shell=(u,x)=>{
+       const f=.5+.5*cos(PI*ribs*x),t=x*arc*(.29+.25*u)*pow(e(u*.72),cut);
+       const rr=.18+u*(1.98+.13*f-.33*x*x+.12*cos(x*lobe*PI));
+       return pol(rr,a+t+sway*arc*u*u,amp*(h*(u*u*1.8-u)+.28*x*x*u+.122*f*u+.18*e(u*v*.32)));
+      };
+      sheet(v%2?5:0,shell,3,.014,27,ribs*6);
+      wire(3,u=>shell(1,u*2-1),.027,ribs*8);
+      for(let i=1;i<ribs;i++)wire(4,u=>shell(u,2*i/ribs-1),.012,23);
+      if(v===3||v===5)for(let s of ends)wire(2,u=>pol(.42+1.41*u,a+s*R*(.44+.13*sin(u*9)),.06+amp*(.7*u+.2*sin(u*11))),u=>.06-.043*u);
+      const at=up(shell(.55,0),.17);drop(at,min(.235,width*.34),v===2?1:5);
+     });socket(.31,.31);break;
+    }
+    case 2:{ // Ruled strips with a variable number of half turns.
+     repeat(a=>{
+      const loops=pick(1,2,1,3,1,2),tw=pick(2,0,1,3,4,1);
+      const strip=(u,x)=>{
+       const t=T*u,r=1.26-.94*cos(t),b=sin(loops*t),d=tw*t*.5+g;
+       return local(a,r+.16*cos(d)*x*cos(t),width*(.63*b+.22*x*cos(d)+sway*sin(t/2)**2),
+        amp*(.19+.35*sin(t*lobe+g)+.26*x*sin(d)+(v===4?.66*cos(t):0)));
+      };
+      sheet(v===4?3:0,strip,4,.019,94,8);
+      if(v!==2)wire(3,u=>up(strip(u,0),.018),.022,100,true);
+      for(let i=0;i<loops;i++)ball(5,strip((i+.27)/loops,1),.066);
+     });socket(.35,.33);break;
+    }
+    case 3:{ // Openwork tiaras. A pair of neighbouring arches meets at each finial.
+     const radius=1.64+.12*g;
+     band(radius,0,.074);band(radius,.24,.045);
+     disk(1,radius+.012,0,.24,radius-.048);
+     repeat(a=>{
+      const h=amp*pick(1.07,1.46,.85,1.21,1.84,1.02);
+      const arcFn=(u,t)=>pol(radius+t*.27*u*u,a+t*R*(u-.5),.21+h*pow(e(u),cut));
+      for(let t of [1,-1])wire(t>0?3:4,u=>arcFn(u,t),.036);
+      const tip=pol(radius,a,h+.22);
+      for(let t of ends){
+       const ribbon=(u,x)=>pol(radius+.14*e(u)+.18*u*u,a+t*arc*(.27*e(u)+u*sway*.4)+.115*x*arc*e(u),.21+h*(.86*u+.19*e(u)*x));
+       sheet(v===2?2:0,ribbon,3,.013,28,8);
+      }
+      if(v%2===0)lance(2,z(h*.6),a,1.41,1.89,width*.28,.22,.58,3,h*.58);
+      mount(2,3,tip,min(.148,width*.31),fac,1.49);
+      ball(5,pol(radius+.04,a,.125),.086);
+      if(v>2)col(3,radius,a,0,.22+h,.03);
+     });break;
+    }
+    case 4:{ // Precessing tilted orbital frames with differently shaped sails.
+     repeat(a=>{
+      const beta=pick(.87,.4,1.14,.76,1.34,.63)+g*.25;
+      const orbit=(u,x=0)=>{
+       const t=T*u,r=1.2+cos(t)*.97+.1*x;
+       return local(a,r,(.92+.35*cos(lobe*t))*sin(t)*cos(beta)+width*x*.21,
+        amp*(sin(t)*sin(beta)+.16*cos(t*lobe)+.19*x));
+      };
+      wire(lip,u=>orbit(u),.035,90,true);
+      if(v%2)sheet(0,(u,x)=>orbit(.04+.47*u,x*e(u)),4,.008,45,6);
+      if(v===2||v===5)wire(2,u=>orbit(u,cos(3*T*u)),.023,88,true);
+      drop(orbit(.18+v*.027),min(.168,width*.27),2);
+      ball(4,orbit(.73),.076);
+     });
+     ball(1,z(0),.66);band(.672,0,.032);
+     for(let t of ends)ring(3,.533,t*.4,.018);
+     socket(.19,.65);break;
+    }
+    case 5:{ // Folded enamel plates; each triangular face has its own normal.
+     const rows=pick(2,4,3,2,5,3),folds=pick(4,3,4,6,3,7);
+     repeat(a=>{
+      const corner=(i,k)=>{
+       const u=i/rows,t=k/folds,x=t*2-1;
+       return pol(.24+u*(1.96-(k%2?.12:.02)-pick(.54,.16,.38,.11,.82,.29)*x*x),
+        a+arc*(.52*x+u*sway),amp*(.18*u+((i+k)%2?.05:.39)*(.42+u)+.19*sin(PI*u*lobe)));
+      };
+      for(let i=0;i<rows;i++)for(let k=0;k<folds;k++){
+       const p=corner(i,k),q=corner(i+1,k),r=corner(i+1,k+1),s=corner(i,k+1);
+       face([1,0,3][(i+k)%3],p,q,r);face([0,2,5,2][(i+2*k+v)%4],p,r,s);
+       path(lip,[p,q,r],.012);
+      }
+      if(v%2)lance(3,z(.35),a,.19,1.52,width*.27,.31,.67,4);
+     });socket(.35,.54);break;
+    }
+    case 6:case 13:{ // Rotational light shades and lathe profiles with an open upper lip.
+     const lamp=j===6,h=amp*(lamp?1.68:2.36),rr=lamp?.96:1.42;
+     const profile=lamp?[
+      [.24,.67,1.1,1.22,.96,.58,.31],[.43,1.05,.84,.87,.79,.87,.28],[.9,.71,1.31,.7,1.03,.55,.11],
+      [.62,.9,1.08,1.11,.53,.26,.13],[.75,.54,.95,.72,1.12,.83,.4],[1,.83,.73,1.33,.62,.32,.18]
+     ][v]:[
+      [.92,1,.68,.19,.68,1,.92],[.87,.56,.14,.15,.75,1,1.09],[.77,.28,.24,.69,1,.96,1.24],
+      [.59,1.05,1.11,.87,.51,.19,.48],[.5,.95,.76,.32,1,.84,.39],[.22,.58,.86,1.21,.91,.44,.18]
+     ][v];
+     const rad=u=>{const t=u*6,i=min(5,floor(t));return rr*(profile[i]+(profile[i+1]-profile[i])*(.5-.5*cos(PI*(t-i))))};
+     const at=(a,u,x=0)=>pol(rad(u)*(1+.08*e(u)*cos(PI*x)),a+R*(.49*x+sway*sin(PI*u)),h*(u-.5)+.075*amp*cos(x*PI)*u*u);
+     repeat(a=>{
+      const shell=(u,x)=>at(a,u,x*pow(e(u*.99+.005),lamp?.4:.04));
+      sheet(lamp?2:0,shell,3,.018,58,9);
+      wire(4,u=>shell(u,0),.014,52);
+      if(lamp||v===4)wire(3,u=>at(a,u,.99),.03,49);
+      for(const t of lamp?[.32,.67]:[.51])drop(at(a,t),min(width*.19,.113),lamp?5:2);
+     });
+     for(const i of (lamp?[0,1,5,6]:[0,3,6]))band(rad(i/6),h*(i/6-.5),.05);
+     disk(3,rad(0)*1.06,-h*.5-.12,-h*.5);
+     if(lamp){ball(5,z(0),.59,1.21);disk(3,rad(1),h*.5,h*.5+.08);socket(.17,h/amp*.5+.09)}
+     else ring(3,rad(1)*.93,h*.5,.06);
+     break;
+    }
+    case 7:{ // Rope strands woven about a closed, undulating torus.
+     const strands=pick(3,2,4,2,3,5),wind=pick(1,2,1,3,2,1);
+     repeat(a=>{
+      const rope=(u,t)=>{
+       const b=wind*T*u+t,harm=sin(u*PI*lobe);
+       return pol(1.5+.37*cos(u*T)+.182*cos(b),a+R*(u-.5+.11*harm),amp*(.27*cos(T*u*lobe)+.188*sin(b)));
+      };
+      for(let i=0;i<strands;i++){
+       const t=T*i/strands;
+       wire([3,0,4,2,1][i],u=>rope(u,t),pick(.13,.104,.103,.128,.137,.094),66,false);
+       if(!thin)wire(4,u=>up(rope(u,t),.107),.013,60);
+      }
+      if(v===4||v===0)drop(pol(1.5,a,.43),min(.158,width*.24),5);
+      if(v%2)wire(3,u=>pol(.54+.77*u,a+arc*(.32*cos(T*u)),.09+.2*sin(T*u)),.041);
+     });
+     if(v%2){band(.57,.09,.046);socket(.42,.2)}break;
+    }
+    case 8:{
+     const h=amp*pick(1.5,1.72,.86,1.27,1.86,.91);
+     repeat(a=>{
+      for(let i=0;i<2+v%3;i++){
+       const q=i/(2+v%3),flow=u=>pol(.12+u*(1.91-.72*q),a+arc*(q-.28+sway*u)+.16*g*e(u),
+        h*(pow(e(u*.86+.08),cut+.46)*(1-.47*q)-.82*u*u+.2*q));
+       wire([0,3,2,4][i],flow,u=>(.076-.051*u)*(1-q*.5),43);
+       for(let k=0;k<=3;k++)drop(flow(.98-.079*k),(.088-.015*k)*(1-.37*q),k%2?4:5,0);
+       if(v===2||v===5)wire(4,u=>up(flow(u),.063),.016);
+      }
+      leaf(a+R*.5,.4,-.54*h,1.67,width*.45,.13,.14*sway,0,v%3);
+     });band(1.97,-.54*h,.068);
+     if(v%2)disk(1,1.95,-.56*h-.12,-.56*h);
+     socket(.29,.49);break;
+    }
+    case 9:{
+     repeat(a=>{
+      const loop=(u,t)=>{
+       const b=T*u;
+       return local(a,1.26+.89*cos(b),width*(t*pow(abs(sin(b)),cut+.4)*Math.sign(sin(b))*(.68+.21*cos(lobe*b))+sway*cos(b)),
+        .21+amp*(.17*sin(2*b)+.11*cos(b*lobe)));
+      };
+      wire(3,u=>loop(u,1),.045,72,true);wire(4,u=>loop(u,.83),.017,72,true);
+      const ctr=pol(1.35,a,.31);
+      const size=min(.35,width*.4);
+      mount(0,3,ctr,size,fac,1);
+      if(v===2||v===4)for(let k=0;k<9;k++)ball(5,loop(k/9,.925),.054);
+      for(let s of ends)lance(v%2?2:1,z(.12),a+s*.35*arc,.23,1.13,width*.21,.21,cut,3,.13);
+      if(v!==4)drop(loop(0,.94),min(.123,width*.21),v===1?2:5);
+     });socket(.48,.44);break;
+    }
+    case 10:{
+     const h=amp*pick(.93,1.56,1.17,.83,.73,1.45);
+     for(let i=0;i<(v===0?3:2);i++){
+      const r=1.9-.57*i,y=h*(.62-.21*i),base=h*i*.67;
+      band(r,base,.064);band(r,base+y,.048);
+      repeat(a=>{
+       const t=a+i*R*.5;
+       col(3,r,t,base,base+y,.056);ball(4,pol(r,t,base+y),.088);
+       const bridge=(u,x)=>pol(r+x*.08+.13*e(u)*sway,t+R*u,base+y*(.48+.52*pow(e(u),cut))+.032*cos(u*lobe*T));
+       sheet(0,bridge,4,.019,31,4);
+       if(v===1||v===3)drop(bridge(.5,1),.084);
+       wire(3,u=>pol(r*(1-u)+u*.27,t+u*arc*sway,base+y+.41*amp*e(u)+h*.35*u),.023);
+      });
+     }
+     if(v!==4){ball(0,z(h),.63,.73);socket(.21,h/amp+.5)}
+     break;
+    }
+    case 11:{
+     repeat(a=>{
+      for(const sign of v%2?ends:[1]){
+       const center=v%2?.36:0,rot=pick(2.3,1.4,2,1.21,3,1.69),r0=v===3?1.5:1.28;
+       const spiral=u=>{
+        const r=pow(1-u,.56+.71*cut),t=T*rot*u+.21*g;
+        return local(a,r0-.99*r*cos(t),width*sign*(center+(v%2?.46:.88)*r*sin(t)),amp*(.17+.48*u+.14*r*sin(t*lobe)));
+       };
+       wire(v===4?3:0,spiral,u=>.024+min(width*.19,.146)*(1-u),88);
+       wire(lip,u=>up(spiral(u),.03+min(width*.19,.146)*(1-u)),.017,88);
+       if(v===0||v===3||v===2)for(let k=0;k<16;k++)ball(5,up(spiral(k/19),.17-.006*k),.04);
+       drop(spiral(1),min(width*.21,.146),v===1?2:5);
+      }
+      if(v===4||v===3)lance(2,z(.09),a+R*.5,.4,2.41,width*.31,.29,.65,3);
+     });socket(.38,.31);break;
+    }
+    case 12:{
+     repeat(a=>{
+      const rows=pick(2,3,2,4,5,3),cols=pick(3,2,5,3,2,4);
+      const p=(i,k)=>{
+       const x=k/cols-.5,t=i/rows;
+       return pol(.35+(1.92-.81*abs(x)**(.5+cut*2))*t,a+arc*(x+.19*sin(PI*t*lobe)+t*sway),
+        amp*(.19+.37*e(t)+.11*cos(T*x*(1+v%3))+.12*t*cos(PI*k)));
+      };
+      for(let i=0;i<rows;i++)for(let k=0;k<cols;k++){
+       const ps=[p(i,k),p(i+1,k),p(i+1,k+1),p(i,k+1)];
+       const mid=up(lerp(lerp(ps[0],ps[1],.5),lerp(ps[2],ps[3],.5),.5),.058);
+       for(let l=0;l<4;l++)face([0,1,2,5][(2*i+k+v)%4],ps[l],ps[(l+1)%4],mid);
+       path(3,ps,.024,true);
+      }
+      drop(p(rows,round(cols/2)),.069,5);
+     });socket(.36,.53);break;
+    }
+    case 14:{
+     const levels=pick(2,1,3,1,2,2);
+     for(let i=0;i<levels;i++){
+      const r=1.75-.54*i,t=i*.24*amp;
+      disk(i%2?3:1,r,t-.18,t,r-.24);
+      band(r-.18,t,.027);
+      repeat(a=>{
+       const b=a+i*arc*.5;
+       for(let k=0;k<1+v%3;k++){
+        const c=b+R*k/(1+v%3),w=arc*.27/(1+v%3);
+        const tooth=(u,x)=>pol(r-.04+.29*u,c+w*x*(1-cut*u*.72),t+.06+.03*e(u));
+        sheet(i%2?0:3,tooth,4,.012,8,4);
+        wire(3,u=>tooth(1,2*u-1),.023,6);
+       }
+       const spoke=(u,x)=>pol(.28+(r-.48)*u,b+arc*(sway*e(u)+x*(.077+.18*e(u))),t+.04+.18*amp*e(u));
+       sheet(v===3?2:0,spoke,3,.017,23,6);
+       drop(pol(r-.105,b+.5*R,t+.03),.068,4,6);
+      });
+     }
+     disk(3,.46,-.16,levels*.24*amp);socket(.295,levels*.24+.08);break;
+    }
+    case 15:{
+     repeat(a=>{
+      for(let s of ends){
+       for(let i=0;i<2;i++){
+        const wing=(u,x)=>{
+         const r=(i?.56:1.05)+(i?.72:1.14)*u+.12*x*e(u),w=pow(e(u),cut);
+         return local(a,r,width*s*(.07+u*(i?.54:.81)+w*(i?.36:.49)*x+.053*sin(lobe*T*u)),
+          amp*(.13+u*(i?.24:.59)+.15*e(u)+.19*x*x*e(u)+.11*cos(PI*lobe*u)));
+        };
+        sheet(i?2:0,wing,3,.016,39,10);
+        for(let k=compact?0:-1;k<=(compact?0:1);k++)wire(4,u=>up(wing(.89*u,k*.59),.008),.01,30);
+        if(i===0||v%2)drop(up(wing(.74,0),.058),min(.114,width*.17),v%2?1:5);
+       }
+       wire(3,u=>local(a,1.83+.42*u,s*width*.32*u*u,.45+.28*u),.013,12);
+      }
+      wire(1,u=>pol(.37+1.54*u,a,.18+.29*u),u=>.031+.063*e(u));
+      ball(4,pol(1.9,a,.48),.101);
+     });socket(.335,.25);break;
+    }
+    case 16:{
+     repeat(a=>{
+      const branch=(p,dir,len,r,t,depth)=>{
+       const end=add(p,pol(len,dir,len*t)),mid=up(lerp(p,end,.49),.085*len);
+       path(depth?3:4,[p,mid,end],u=>r*(1-.36*u));
+       if(!depth){
+        drop(end,min(width*.17,pick(.126,.101,.144,.139,.089,.128)),v%2?2:0);
+        if(v===1||v===4)lance(2,end,dir,0,.28,.066,.093,.39,-1,.13);
+        return;
+       }
+       for(let s of ends)branch(end,dir+s*arc*(.42+cut*.61)+sway*arc*.57,len*(.58+.07*s),r*.64,
+        t*(.41+.19*v)+.29*s+.28*amp,depth-1);
+       if(v===2||v===5)ball(5,mid,.081);
+      };
+      branch(pol(.21,a,-.37),a,.84,.087,amp*(.23+.44*cut),compact?2:v===4||v===1?4:3);
+     });band(.24,-.37,.065);socket(.32,-.21);break;
+    }
+    case 17:{
+     for(let i=0;i<pick(2,3,1,2,3,2);i++)repeat(a=>{
+      const flame=(u,x)=>{
+       const r=.29+(2.04-.48*i)*u;
+       return pol(r,a+arc*(i*.45+.42*x*pow(e(u),cut))+pick(.94,-.43,.18,-.89,.55,1.31)*u*u+.13*sin(PI*u*lobe),
+        amp*(.24*i+.35*e(u)+.11*x+.23*cos(PI*u*lobe)*e(u)+sway*u));
+      };
+      sheet([0,2,1][i],flame,lip,.013,61,10);
+      wire(4,u=>up(flame(u,.08),.02),u=>.029-.023*u,62);
+      if(!i)drop(flame(.9,0),min(.082,width*.18),5);
+     });
+     ball(1,z(.45),.43);socket(.245,.8);break;
+    }
+    }
+   }
    switch(F){
    case 1:{
     const layers=pick(4,3,2,2,5,3,4);
@@ -5969,14 +6672,15 @@ function createStudio(){
    }
   }
 
-  const reverse=o.reverse?-1:1,twist=o.twist*D,relief=o.span*.01;
+  const pulse=F>=15?tone:0;
+  const reverse=o.reverse?-1:1,twist=o.twist*D,relief=o.span*.01*(1+.22*pulse);
   let top=-Infinity,bottom=Infinity,radius=0;
   for(let i=0;i<6*nv;i+=6){
    const x=verts[i],y=verts[i+1],r=sqrt(x*x+y*y);
-   const ang=twist*(r*.47)+.13*P,cs=cos(ang),sn=sin(ang);
+   const ang=twist*(r*.47)+.13*P+pulse*(.42-.24*r),cs=cos(ang),sn=sin(ang);
    verts[i]=reverse*(x*cs-y*sn);verts[i+1]=y*cs+x*sn;
    const ht=verts[i+2]*=relief;
-   const a=verts[i+3],b=verts[i+4],correction=.47*twist*(y*a-x*b)/(r||1);
+   const a=verts[i+3],b=verts[i+4],correction=(.47*twist-.24*pulse)*(y*a-x*b)/(r||1);
    const dx=a+correction*x,dy=b+correction*y;
    verts[i+3]=reverse*(dx*cs-dy*sn);verts[i+4]=dy*cs+dx*sn;verts[i+5]/=relief;
    radius=max(radius,r);top=max(top,ht);bottom=min(bottom,ht);
@@ -6630,10 +7334,15 @@ function connectStudio(){
  $('surface').onchange=()=>change({surface:+$('surface').value,transparent:false});
  $('flatMode').onclick=()=>{if(isSolid(state.style))switchMode(lastFlat)};
  $('solidMode').onclick=()=>{if(!isSolid(state.style))switchMode(lastSolid)};
- $('prev3').onclick=()=>chooseStyle(solidStart+(designs[state.style].idx+107)%108);
- $('next3').onclick=()=>chooseStyle(solidStart+(designs[state.style].idx+1)%108);
+ function adjacent(delta){
+  const solid=isSolid(state.style),first=solid?solidStart:flatStart,count=solid?volumeCount:designs.length-flatStart;
+  chooseStyle(first+(state.style-first+count+delta)%count);
+ }
+ $('prev3').onclick=()=>adjacent(-1);
+ $('next3').onclick=()=>adjacent(1);
+ $('newCollection').onclick=()=>chooseStyle(isSolid(state.style)?newSolid:flatStart);
 }
-let lastFlat=preset(42),lastSolid=preset(solidStart);
+let lastFlat=preset(flatStart),lastSolid=preset(newSolid);
 function switchMode(s){
  const next=copy(s);
  if($('lockN').checked)Object.assign(next,{n:state.n,step:state.step,k:state.k});
@@ -6651,12 +7360,14 @@ function updateMode(d){
   $('solidMode').setAttribute('aria-pressed',solid);
   $('paper').classList.toggle('solid',solid);
   $('guide').style.visibility=solid?'hidden':'';
-  for(const id of ['navigate3','cameraBox','surfaceBox','field3','dragNote','backQuick'])$(id).hidden=!solid;
+  $('newCollection').textContent=solid?'Новые объёмные · № 109–216':'Гармония углов · 108 новых узоров';
+  for(const id of ['cameraBox','surfaceBox','dragNote','backQuick'])$(id).hidden=!solid;
   for(const id of ['turnr','liner'])$(id).parentElement.hidden=solid;
  }
- if(!solid)return;
- $('group3').textContent=d.group+' · '+(d.idx+1)+' из 108';
- $('surface').value=state.surface;
+ $('field3').hidden=$('navigate3').hidden=!(solid||d.newFlat);
+ if(!solid&&!d.newFlat)return;
+ $('group3').textContent=solid?d.group+' · '+(d.idx+1)+' из '+volumeCount:'Гармония углов · '+(state.style-flatStart+1)+' из '+(designs.length-flatStart);
+ if(solid)$('surface').value=state.surface;
  const f=studioField(state.n,stepOf(state),ratioOf(state));
  $('field3').innerHTML=[['Синус',f.s],['Косинус',f.c],['Тангенс',f.t],['Котангенс',f.q]].map(([k,v])=>'<span>'+k+' <b>'+(v===null?'не определён':fmt(v,5))+'</b></span>').join('');
 }
@@ -6705,12 +7416,12 @@ for(const [key,label,min,max,inc,suffix] of tuning){
 }
 all('[data-i]').forEach(x=>x.innerHTML=icon(x.dataset.i));
 const option=(v,label)=>'<option value="'+v+'">'+label+'</option>';
-const groups=[['Узоры по трём параметрам',firstTriple,endTriple],['Звёзды',firstStar,firstArtStar,endTriple,solidStart],['Авторские звёзды',firstArtStar,firstTriple],['Цветочные фракталы',firstFloral,firstLeaf],['Листья',firstLeaf,firstStar],['Фракталы',firstFractal,firstCurl],['Вихри по N',firstCurl,firstFloral],['Авторские симметрии',firstSymmetry,firstFractal],['Геометрия',23,42],['Орнаменты',0,23]];
+const groups=[['Гармония углов · 108',flatStart,designs.length],['Узоры по трём параметрам',firstTriple,endTriple],['Звёзды',firstStar,firstArtStar,endTriple,solidStart],['Авторские звёзды',firstArtStar,firstTriple],['Цветочные фракталы',firstFloral,firstLeaf],['Листья',firstLeaf,firstStar],['Фракталы',firstFractal,firstCurl],['Вихри по N',firstCurl,firstFloral],['Авторские симметрии',firstSymmetry,firstFractal],['Геометрия',23,42],['Орнаменты',0,23]];
 function groupSelect(getTitle){
- const range=(from,to)=>designs.slice(from,to).map((d,i)=>option(i+from,getTitle(d))).join('');
+ const range=(from,to)=>designs.slice(from,to).map((d,i)=>option(i+from,(d.newFlat?(i+1)+'. ':'')+getTitle(d))).join('');
  return groups.map(([name,from,to,extra,end])=>'<optgroup label="'+name+'">'+range(from,to)+(extra===undefined?'':range(extra,end))+'</optgroup>').join('');
 }
-const catalogue3=collections3.map(([group],i)=>'<optgroup label="'+group+'">'+designs.slice(solidStart).filter(d=>d.family===i).map(d=>option(d.idx+solidStart,(d.idx+1)+'. '+d.name)).join('')+'</optgroup>').join('');
+const catalogue3=collections3.map(([group],i)=>'<optgroup label="'+group+'">'+designs.slice(solidStart,flatStart).filter(d=>d.family===i).map(d=>option(d.idx+solidStart,(d.idx+1)+'. '+d.name)).join('')+'</optgroup>').join('');
 const palette3='<optgroup label="Объёмные рисунки">'+metalPalettes.map((p,i)=>option('metal'+i,p.name)).join('')+'</optgroup>';
 $('palette').innerHTML='<optgroup label="Сочетания цветов Богов">'+godPalettes.map((p,i)=>option('god'+i,p.name)).join('')+'</optgroup>'+palette3+groupSelect(d=>d.pal)+'<option value="-1" disabled>Своя палитра</option>';
 $('swatches').innerHTML=Array.from({length:6},(_,i)=>'<button aria-label="Цвет '+(i+1)+'"></button>').join('');
@@ -6744,7 +7455,7 @@ function readProject(raw){
  if(s.style!==23)s.grid=s.follow=s.inscribe=false;
  return {...s,colors:u.colors.slice(),bg:u.bg,transparent:u.transparent};
 }
-let state=preset(solidStart),past=[],future=[],guides=false,scale=1,focusView=false,frame=0;
+let state=preset(newSolid),past=[],future=[],guides=false,scale=1,focusView=false,frame=0;
 const projectJSON=()=>JSON.stringify({format:'uzor108',version:1,parameters:state},null,2);
 try{const raw=localStorage.getItem(storageKey);if(raw)state=readProject(raw)}catch{}
 let toastTimer;
@@ -6798,9 +7509,9 @@ function refresh(editing=''){
  updateMode(d);
  const curling=isCurl(state.style);
  const depthName=curling?'Витки':state.style>=firstFractal&&state.style<firstStar?'Глубина':'Ряды';
- $('stepTitle').textContent=d.solid?'Угол Бога':curling?'Угол завитка':'Угол шага';
+ $('stepTitle').textContent=(d.solid||d.newFlat)?'Угол Бога':curling?'Угол завитка':'Угол шага';
  $('step').setAttribute('aria-label',$('stepTitle').textContent);
- const coupled=usesTriple(state.style);
+ const coupled=usesTriple(state.style)||d.newFlat;
  const lattice=isLattice(state.style);
  $('diameterr').parentElement.hidden=!lattice;
  $('diameterr').parentElement.title='Диаметр пустого круга в процентах от диаметра звезды по концам лучей';
@@ -6834,7 +7545,7 @@ function refresh(editing=''){
   if($(key+'r'))slider(key,state[key]);
  }
  $('dec').disabled=state.n===1;$('inc').disabled=state.n===108;
- $('tangent').textContent=d.solid?'':('Тангенс '+tanText(stepOf(state)));
+ $('tangent').textContent=(d.solid||d.newFlat)?'':('Тангенс '+tanText(stepOf(state)));
  const manual=state.k!==null||state.step!==null;
  const name=numberNames.get(state.n);
  $('binding').hidden=state.style<firstSymmetry;
@@ -6846,7 +7557,7 @@ function refresh(editing=''){
  $('shape').value=state.style;
  const setIndex=godPalettes.findIndex(p=>equal(p.colors,state.colors));
  const material=metalPalettes.findIndex(p=>equal(p.colors,state.colors));
- $('palette').value=setIndex>=0?'god'+setIndex:material>=0?'metal'+material:designs.findIndex(d=>equal(d.colors,state.colors));
+ $('palette').value=setIndex>=0?'god'+setIndex:material>=0?'metal'+material:equal(d.colors,state.colors)?state.style:designs.findIndex(d=>equal(d.colors,state.colors));
  $('swatches').classList.toggle('lattice',lattice);
  chips.forEach((el,i)=>{
   el.hidden=lattice&&i>1;
@@ -6964,17 +7675,17 @@ function randomStyle(current){
  if(isSolid(current)){
   volumePool=volumePool.filter(i=>i!==current);
   if(!volumePool.length){
-   volumePool=Array.from({length:108},(_,i)=>solidStart+i);
-   const j=any(107);
+   volumePool=Array.from({length:volumeCount},(_,i)=>solidStart+i);
+   const j=any(volumeCount-1);
    return volumePool.splice(j>=current-solidStart?j+1:j,1)[0];
   }
   return volumePool.splice(any(volumePool.length),1)[0];
  }
  remaining=remaining.filter(i=>i!==current);
  if(!remaining.length){
-  remaining=designs.slice(0,solidStart).map((d,i)=>i);
+  remaining=flatIds.slice();
   const j=any(remaining.length-1);
-  return remaining.splice(j>=current?j+1:j,1)[0];
+  return remaining.splice(j>=remaining.indexOf(current)?j+1:j,1)[0];
  }
  return remaining.splice(any(remaining.length),1)[0];
 }
