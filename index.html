@@ -455,6 +455,32 @@ header #contacts{margin-left:2px}
 #newCollection{display:flex;justify-content:center;align-items:center;color:var(--teal);background:var(--light);font-size:12px;line-height:1.2;border-radius:8px;width:100%;padding:8px 3px;margin:-4px 0 11px}
 #newCollection::after{content:"→";font-size:16px;margin-left:6px}
 #newCollection:hover{background:#d8eee9}
+/* The canvas and export dialog share the same colouring controls. */
+.inkModes{display:flex;gap:2px;background:var(--soft);padding:3px;border-radius:10px}
+.inkModes button{font-weight:600;color:#485e5e;gap:6px;height:30px;padding:0 12px;font-size:13px}
+.inkModes button[aria-pressed=true]{background:var(--teal);color:white;box-shadow:0 1px 4px #12504021}
+.inkModes .i{width:16px;height:16px}
+#boardModes{background:white;top:20px;left:50%;transform:translateX(-50%);height:36px}
+#boardModes button{height:28px;border-radius:7px}
+#fileModes{margin:0 0 14px}
+#fileModes button{flex:1;height:34px}
+.inkWidth{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:13px}
+.inkWidth .select{flex:0 0 47%}
+.inkWidth select{padding-left:11px;font-size:14px}
+#boardLine{margin-top:10px}
+#fileLine{margin-bottom:12px}
+#fileDetails{margin:-6px 0 7px}
+#boardDetails{margin-top:3px}
+body.coloring #colorSettings>:not(.checkRow),body.coloring #multiOpt,body.coloring label:has(>#follow){display:none}
+body.coloring #colorSettings .checkRow{margin:0}
+@media(max-height:790px){#boardModes{top:12px}}
+@media(max-width:840px){.inkModes button{font-size:12px;padding:0 9px;gap:5px}}
+@media(max-width:660px){
+ #boardModes{top:8px}.inkWidth select{font-size:16px}#fileModes button{font-size:13px}
+ .exportBody{padding-inline:19px}
+}
+@media(max-width:365px){#boardModes .i{display:none}.inkModes button{padding-inline:7px}}
+@media(max-height:765px){#fileModes{margin-bottom:9px}#fileModes:not([hidden])~#outputPreview{width:112px;margin-bottom:10px}#fileLine{margin-bottom:8px}#formats{margin:10px 0}}
 </style>
 </head>
 <body>
@@ -490,6 +516,8 @@ header #contacts{margin-left:2px}
    <button id="newCollection" class="quiet"></button>
    <div class="shapeTitle"><label for="shape">Рисунок</label><label class="check" title="При смене рисунка сохранить число, угол и чудесное число"><input id="lockN" type="checkbox">Сохранить N</label></div>
    <div class="select"><i data-i="flower"></i><select id="shape" title="Выбрать способ построения и начальную палитру"></select><i data-i="down"></i></div>
+   <label class="inkWidth" id="boardLine" hidden><span>Толщина контура</span><span class="select"><select id="boardWidth" aria-label="Толщина контура"><option value="1">Тонкий</option><option value="1.9" selected>Средний</option><option value="3.1">Толстый</option></select><i data-i="down"></i></span></label>
+   <label class="check inkDetails" id="boardDetails" hidden><input type="checkbox" id="boardSimple" checked>Упростить мелкие детали</label>
    <div id="navigate3" hidden><button id="prev3" title="Предыдущий рисунок" aria-label="Предыдущий рисунок"><i data-i="down"></i></button><span id="group3"></span><button id="next3" title="Следующий рисунок" aria-label="Следующий рисунок"><i data-i="down"></i></button></div>
    <div id="numOptions" hidden><label class="check"><input id="grid" type="checkbox">Сетка 5 × 5</label><label class="check"><input id="inscribe" type="checkbox">Номер</label><label class="check"><input id="follow" type="checkbox">Фон по N</label></div>
    <div class="nrow"><label for="n"><span id="nTitle">Число Бога</span> <span class="sub">N</span></label><div class="stepper"><button id="dec" title="Уменьшить число" aria-label="Уменьшить"><i data-i="minus"></i></button><input id="n" inputmode="numeric" aria-label="Число Бога" maxlength="3"><button id="inc" title="Увеличить число" aria-label="Увеличить"><i data-i="plus"></i></button></div></div>
@@ -512,7 +540,7 @@ header #contacts{margin-left:2px}
   <section class="tuning" id="tuning">
    <div id="seedControl" hidden><label for="seed">Код узора</label><input id="seed" inputmode="numeric" maxlength="6" aria-label="Код узора"><button id="fresh" title="Новый код" aria-label="Новый код"><i data-i="shuffle"></i></button></div>
   </section>
-  <section>
+  <section id="colorSettings">
    <div class="title"><h2>Цвета</h2><button class="quiet" id="flip" title="Обратить порядок первых пяти цветов"><i data-i="flip"></i>Инверсия</button></div>
    <div class="select"><i data-i="palette"></i><select aria-label="Палитра" id="palette"></select><i data-i="down"></i></div>
    <div id="swatches"></div>
@@ -529,6 +557,10 @@ header #contacts{margin-left:2px}
    <button id="backQuick" class="float" hidden aria-label="Цвет фона" title="Изменить цвет фона"><b id="quickChip"></b><span>Фон</span></button>
    <span id="dragNote" hidden>Потяните рисунок для поворота</span>
    <span id="status3" role="status" hidden>Прорисовка…</span>
+   <div id="boardModes" class="inkModes float" role="group" aria-label="Вид рисунка" hidden>
+    <button id="boardColor" aria-pressed="true"><i data-i="palette"></i>В цвете</button>
+    <button id="boardInk" aria-pressed="false"><i data-i="pen"></i>Раскраска</button>
+   </div>
    <button id="guide" class="float" aria-pressed="false" title="Показать оси повторов"><i data-i="axes"></i><span>Оси</span></button>
    <button id="focus" class="float" title="Скрыть панели (F)" aria-label="Скрыть панели"><i data-i="expand"></i></button>
    <div class="zoom float"><button id="minus" aria-label="Уменьшить масштаб"><i data-i="minus"></i></button><button id="percent" title="Вернуть исходный масштаб">100%</button><button id="plus" aria-label="Увеличить масштаб"><i data-i="plus"></i></button><i class="divider"></i><button id="fit" aria-label="Вписать в окно" title="Вписать в окно"><i data-i="fit"></i></button></div>
@@ -612,10 +644,14 @@ header #contacts{margin-left:2px}
   <p>Можно также щёлкнуть по цвету или фону на панели и открыть «Цвета Богов». В списке палитр есть пять готовых сочетаний, составленных в редакторе из цветов таблицы.</p>
   <h3>Рассмотрите детали и сохраните результат</h3>
   <p>Рисунок автоматически вписывается в лист с полями. Колесо мыши меняет масштаб от 25 до 100 %. Двойной щелчок возвращает полный размер. Клавиша F скрывает панели, Esc возвращает их. Кнопка «Оси» показывает направления повторов только на экране.</p>
+  <h3>Раскраска для печати</h3>
+  <p>В разделе «Плоские» нажмите «Раскраска» над рисунком. Узор на белом листе можно менять как обычно. Под списком рисунков выберите толщину чёрного контура. Для мелких деталей подойдёт тонкий контур, для крупных лепестков — средний или толстый. У некоторых узоров есть флажок «Упростить мелкие детали». Снимите его, чтобы увидеть все штрихи и ветви.</p>
+  <p>Нажмите «Экспорт». В окне сохранения можно ещё раз изменить вид и толщину контура. Для печати выберите SVG или PNG от 2048 пикселей. Чтобы вернуть палитру и прежний фон, нажмите «В цвете». Режим просмотра не меняет сохранённый проект.</p>
+  <h3>Экспорт рисунка</h3>
   <p>Для плоских узоров «Экспорт» сохраняет PNG для публикации или векторный SVG для печати. На компьютере нажмите «Сохранить PNG как…» или «Сохранить SVG как…» и укажите папку. Если браузер не поддерживает выбор пути, откроется ссылка с подсказкой.</p>
   <p>На телефоне нажмите «Подготовить PNG» или «Подготовить SVG». В окне «Рисунок готов» можно скачать файл или выбрать место через «Поделиться», если это меню доступно. Чтобы сохранить PNG через меню телефона, нажмите и удерживайте рисунок.</p>
   <p>Чтобы продолжить редактирование позже, выберите «Проект» → «Сохранить проект». Откройте сохранённый файл JSON через то же меню.</p>
-  <p class="shortcuts">Узор 108 · Версия 2.2<br>Ctrl + Z · Отменить &nbsp; &nbsp; Ctrl + Y · Повторить<br>Ctrl + S · Сохранить проект &nbsp; &nbsp; Ctrl + O · Открыть<br>Ctrl + E · Экспорт &nbsp; &nbsp; F1 · Справка</p>
+  <p class="shortcuts">Узор 108 · Версия 2.2.1<br>Ctrl + Z · Отменить &nbsp; &nbsp; Ctrl + Y · Повторить<br>Ctrl + S · Сохранить проект &nbsp; &nbsp; Ctrl + O · Открыть<br>Ctrl + E · Экспорт &nbsp; &nbsp; F1 · Справка</p>
  </div>
 </dialog>
 <dialog id="colorDialog" aria-label="Выбор цвета">
@@ -668,7 +704,13 @@ header #contacts{margin-left:2px}
 <dialog id="exportDialog" aria-label="Экспорт рисунка">
  <div class="dialogHead"><h2>Экспорт рисунка</h2><button data-close aria-label="Закрыть"><i data-i="x"></i></button></div>
  <div class="exportBody">
+  <div id="fileModes" class="inkModes" role="group" aria-label="Вид рисунка" hidden>
+    <button id="fileColor" aria-pressed="true"><i data-i="palette"></i>В цвете</button>
+    <button id="fileInk" aria-pressed="false"><i data-i="pen"></i>Раскраска</button>
+   </div>
   <div id="outputPreview"></div>
+  <label class="inkWidth" id="fileLine" hidden><span>Толщина контура</span><span class="select"><select id="fileWidth" aria-label="Толщина контура"><option value="1">Тонкий</option><option value="1.9" selected>Средний</option><option value="3.1">Толстый</option></select><i data-i="down"></i></span></label>
+   <label class="check inkDetails" id="fileDetails" hidden><input type="checkbox" id="fileSimple" checked>Упростить мелкие детали</label>
   <label>Имя файла<input id="filename" maxlength="90" spellcheck="false"></label>
   <div id="formats"><button id="png" aria-pressed="true">PNG</button><button id="svg" aria-pressed="false">SVG</button></div>
   <label id="sizeLabel">Размер изображения<div class="select"><select id="size"><option value="512">512 × 512 пикселей</option><option value="1024">1024 × 1024 пикселей</option><option value="2048" selected>2048 × 2048 пикселей</option><option value="4096">4096 × 4096 пикселей</option></select><i data-i="down"></i></div></label>
@@ -7047,6 +7089,81 @@ function createStudio(){
  }
  return {field,model,render,prepare};
 }
+
+// The colouring page is a view of the original SVG. Nothing in the project,
+// including the palette, background and random seed, is rewritten.
+// Dense hatching on some motifs simulates a solid colour. Use the existing
+// generator's detail control for the print view, keeping the project intact.
+// Full detail remains available without changing the colour drawing.
+function printDepth(s){
+ const d=designs[s.style],level=s.depth;
+ if(d.newFlat&&d.f2===4)return Math.ceil(level/3);
+ switch(d.id){
+  case 'split':return Math.ceil(level/18);
+  case 'hatch':return Math.ceil(level/4);
+  case 'silk':return level>2?2+Math.floor(level/10):level;
+  case 'mandolin':case 'cometTail':case 'silkOrbit':return Math.ceil(level/5);
+  case 'fern':case 'taiga':case 'romanesco':return Math.min(level,2);
+  case 'dragon':return Math.min(level,7);
+  default:return level;
+ }
+}
+function coloringPage(s,uid,px,width,simplify=true){
+ const depth=simplify?printDepth(s):s.depth;
+ const svg=artwork({...s,depth,transparent:true},false,uid,px);
+ const doc=new DOMParser().parseFromString(svg,'image/svg+xml');
+ const root=doc.documentElement;
+ if(root.localName!=='svg')throw Error('Не удалось построить раскраску');
+ const black='#000000',white='#ffffff';
+ const grid=s.grid&&designs[s.style].id==='numberNet';
+ // A nested tile has its own 1024-unit coordinate system. Keep its lines
+ // visible on paper without obscuring the more intricate tiles.
+ const pen=grid?width*1.8:width;
+ const decimal=n=>String(Math.round(n*1000)/1000);
+ const border=(el,w)=>{
+  el.setAttribute('stroke',black);
+  el.setAttribute('stroke-width',decimal(w));
+ };
+ for(const gradient of doc.querySelectorAll('linearGradient,radialGradient'))gradient.remove();
+ for(const el of doc.querySelectorAll('[opacity],[fill-opacity],[stroke-opacity]')){
+  for(const key of ['opacity','fill-opacity','stroke-opacity'])el.removeAttribute(key);
+ }
+ // Definitions referenced by <use> are processed once. Masks, holes and
+ // transforms keep their exact geometry. White fills hide covered lines.
+ let lastRibbon=null;
+ for(const el of doc.querySelectorAll('path,circle,rect,text')){
+  if(el.closest('clipPath'))continue;
+  const fill=el.getAttribute('fill')!=='none',w=Number(el.getAttribute('stroke-width'));
+  const shape=el.getAttribute('d');
+  if(lastRibbon&&shape===lastRibbon.shape&&el.previousElementSibling===lastRibbon.inside&&!fill&&w<=lastRibbon.width){
+   // Highlights and bevels often repeat the same centreline several times.
+   el.remove();continue;
+  }
+  lastRibbon=null;
+  if(!fill&&!el.hasAttribute('stroke'))continue;
+  const thickness=el.localName==='rect'?width:pen;
+  if(fill){
+   el.setAttribute('fill',white);
+   // SVG fills close open subpaths implicitly. Make that edge printable too.
+   if(shape&&!/[Zz]$/.test(shape))el.setAttribute('d',shape+'Z');
+  }
+  if(!fill&&shape&&w>=Math.max(11,4*thickness)){
+   const inside=el.cloneNode(false);
+   border(el,w);
+   inside.setAttribute('stroke',white);
+   inside.setAttribute('stroke-width',decimal(w-2*thickness));
+   el.parentNode.insertBefore(inside,el.nextSibling);
+   lastRibbon={shape,inside,width:w};
+  }else{
+   border(el,thickness);
+  }
+ }
+ const [x,y,w,h]=root.getAttribute('viewBox').split(/\s+/);
+ const page=doc.createElementNS(root.namespaceURI,'rect');
+ for(const [key,value] of Object.entries({x,y,width:w,height:h,fill:white}))page.setAttribute(key,value);
+ root.insertBefore(page,root.firstChild);
+ return new XMLSerializer().serializeToString(root);
+}
 </script>
 <script>// «Цвета Багитов» — RGB digits in the supplied table. Row 3 contains two entries.
 const godColors=[
@@ -7463,6 +7580,23 @@ function notice(text){
  $('toast').textContent=text;$('toast').classList.add('show');clearTimeout(toastTimer);
  toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2900);
 }
+// A view preference, separate from project state and its undo stack.
+let coloring=false,inkWidth=1.9,simpleInk=true;
+const isPage=s=>coloring&&!isSolid(s.style);
+function syncColoring(){
+ const solid=isSolid(state.style),on=isPage(state);
+ document.body.classList.toggle('coloring',on);
+ $('guide').style.visibility=solid||on?'hidden':'';
+ for(const prefix of ['board','file']){
+  $(prefix+'Modes').hidden=solid;
+  $(prefix+'Color').setAttribute('aria-pressed',String(!on));
+  $(prefix+'Ink').setAttribute('aria-pressed',String(on));
+  $(prefix+'Line').hidden=!on;
+  $(prefix+'Width').value=String(inkWidth);
+  $(prefix+'Details').hidden=!on||printDepth(state)===state.depth;
+  $(prefix+'Simple').checked=simpleInk;
+ }
+}
 // Track the palette slots actually read when formatting SVG colours. Using
 // slot identities rather than comparing HEX strings also covers blends and
 // two details that happen to have the same colour.
@@ -7485,9 +7619,13 @@ function markSlots(s,used){
  });
 }
 function draw(s=state){
- showArt('paper',s,'main',1024);
- $('paper').classList.toggle('transparent',s.transparent);
- const label=designs[s.style].name+', N = '+s.n;
+ if(isPage(s)){
+  cancelPreview($('paper'));
+  $('status3').hidden=true;
+  $('paper').innerHTML=coloringPage(s,'main',1024,inkWidth,simpleInk);
+ }else showArt('paper',s,'main',1024);
+ $('paper').classList.toggle('transparent',!isPage(s)&&s.transparent);
+ const label=(isPage(s)?'Раскраска · ':'')+designs[s.style].name+', N = '+s.n;
  $('paper').setAttribute('aria-label',label);
  $('paper').style.cursor=s.grid?'pointer':'';
  $('paper').title=s.grid?'Нажмите на знак, чтобы открыть его отдельно':isSolid(s.style)?'Потяните, чтобы изменить ракурс':'';
@@ -7506,7 +7644,7 @@ function display(key){
 }
 function refresh(editing=''){
  const d=designs[state.style],num=d.id==='numberNet';
- updateMode(d);
+ updateMode(d);syncColoring();
  const curling=isCurl(state.style);
  const depthName=curling?'Витки':state.style>=firstFractal&&state.style<firstStar?'Глубина':'Ряды';
  $('stepTitle').textContent=(d.solid||d.newFlat)?'Угол Бога':curling?'Угол завитка':'Угол шага';
@@ -7938,12 +8076,37 @@ function setFormat(name){
  $('download').querySelector('span').textContent=exportCaption();
 }
 $('png').onclick=()=>setFormat('png');$('svg').onclick=()=>setFormat('svg');
+const exportName=()=>filebase()+(isPage(state)?' — раскраска':'');
+function previewExport(){
+ const el=$('outputPreview');
+ if(isPage(state)){
+  cancelPreview(el);
+  el.innerHTML=coloringPage(state,'out',256,inkWidth,simpleInk);
+ }else showArt('outputPreview',state,'out',256);
+ el.classList.toggle('transparent',state.transparent&&!isPage(state));
+}
+function setColoring(on,width=inkWidth,simple=simpleInk){
+ if(isSolid(state.style))return;
+ const previous=exportName();
+ coloring=on;inkWidth=width;simpleInk=simple;
+ syncColoring();draw();
+ if($('exportDialog').open){
+  if($('filename').value===previous)$('filename').value=exportName();
+  previewExport();setFormat(format);
+ }
+}
+for(const prefix of ['board','file']){
+ $(prefix+'Ink').onclick=()=>setColoring(true);
+ $(prefix+'Color').onclick=()=>setColoring(false);
+ $(prefix+'Simple').onchange=ev=>setColoring(true,inkWidth,ev.target.checked);
+ $(prefix+'Width').onchange=ev=>setColoring(true,+ev.target.value);
+}
 $('export').onclick=()=>{
  if($('download').disabled){notice('Подождите окончания экспорта');return}
  $('formats').hidden=isSolid(state.style);
  if(isSolid(state.style))format='png';
- showArt('outputPreview',state,'out',256);$('outputPreview').classList.toggle('transparent',state.transparent);
- $('filename').value=filebase();setFormat(format);show('exportDialog');
+ syncColoring();previewExport();
+ $('filename').value=exportName();setFormat(format);show('exportDialog');
 };
 // Keep rendering separate from saving. A second, explicit tap gives the
 // native share sheet a fresh user gesture even after a long rasterization.
@@ -8038,6 +8201,10 @@ async function paintLocalVectors(canvas,blob){
   }else if(name==='text'){
    ctx.textAlign='center';ctx.font=get('font-size')+'px Arial, sans-serif';
    ctx.fillStyle=get('fill');ctx.fillText(el.textContent,+get('x'),+get('y'));
+   if(get('stroke')&&get('stroke')!=='none'){
+    ctx.strokeStyle=get('stroke');ctx.lineWidth=+get('stroke-width')||1;
+    ctx.strokeText(el.textContent,+get('x'),+get('y'));
+   }
   }else{
    const path=geometry(el);
    if(get('fill')&&get('fill')!=='none'){
@@ -8166,10 +8333,10 @@ async function pickTarget(fileName,out){
 $('download').onclick=async()=>{
  if($('download').disabled)return;
  const px=format==='png'?+$('size').value:1024,out=format;
- const stem=$('filename').value.trim().replace(/\.(svg|png)$/i,'').replace(/[\\/:*?"<>|\x00-\x1F]/g,'_').replace(/[. ]+$/g,'')||filebase();
+ const stem=$('filename').value.trim().replace(/\.(svg|png)$/i,'').replace(/[\\/:*?"<>|\x00-\x1F]/g,'_').replace(/[. ]+$/g,'')||exportName();
  const fileName=(/^(con|prn|aux|nul|com\d|lpt\d)(?:\.|$)/i.test(stem)?'_':'')+stem+'.'+out;
- const snapshot=copy(state),dialog=$('exportDialog');
- const busy=['download','size','filename','png','svg'];
+ const snapshot=copy(state),dialog=$('exportDialog'),outline=isPage(snapshot),width=inkWidth,simple=simpleInk;
+ const busy=['download','size','filename','png','svg','fileInk','fileColor','fileWidth','fileSimple'];
  busy.forEach(id=>$(id).disabled=true);$('smallerPNG').hidden=true;
  $('error').textContent='';
  $('download').querySelector('span').textContent='Подготовка…';
@@ -8177,7 +8344,7 @@ $('download').onclick=async()=>{
   const target=await pickTarget(fileName,out);
   if(!dialog.open)return;
   const solid=isSolid(snapshot.style);
-  const svg=solid?null:new Blob([artwork(snapshot,false,'uz',px)],{type:'image/svg+xml;charset=utf-8'});
+  const svg=solid?null:new Blob([outline?coloringPage(snapshot,'uz',px,width,simple):artwork(snapshot,false,'uz',px)],{type:'image/svg+xml;charset=utf-8'});
   const file=solid?await volumePNG(snapshot,px):out==='svg'?svg:await asPNG(svg,px);
   if(!dialog.open)return;
   if(target){
