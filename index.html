@@ -597,6 +597,9 @@ body.coloring #colorSettings .checkRow{margin:0}
 <dialog id="helpDialog" aria-label="Справка">
  <div class="dialogHead"><h2>Как создать узор</h2><button data-close aria-label="Закрыть"><i data-i="x"></i></button></div>
  <div class="scroll helptext">
+  <h3>Круглые узоры при числе Бога 1</h3>
+  <p>В разделе «Плоские» укажите число Бога 1. У всех 291 рисунка появится круглый вариант. Листайте их стрелками под названием. Чтобы выбирать рисунок из списка с теми же параметрами, включите «Сохранить N». Другие числа возвращают обычные варианты.</p>
+  <p>При угле 360° и чудесном числе 2 вы увидите исходный круглый узор. Радиусы и центры кругов зависят от синуса, косинуса, тангенса и котангенса долей угла. Сам котангенс 360° не определён. Для полного оборота используется предел выражения |ctg α| / (1 + |ctg α|), равный 1.</p>
   <h3>Объёмные рисунки</h3>
   <p>В разделе «Объёмные» выберите рисунок из списка или листайте его стрелками. При движении по рисунку влево и вправо камера поворачивается вокруг него, вверх и вниз меняется наклон. Нулевой наклон даёт вид сверху. Точные значения можно ввести в разделе «Камера и свет». После движения подождите, пока завершится прорисовка.</p>
   <p>Число Бога задаёт порядок симметрии, угол Бога задаёт шаг или изгиб. Синус, косинус, тангенс и котангенс этого угла вместе с чудесным числом определяют ширину, высоту и смещение деталей. Для построения значения тангенса и котангенса ограничиваются по модулю. Когда функция не определена, используется положительная граница. «Рельеф» изменяет высоту всей модели.</p>
@@ -624,7 +627,7 @@ body.coloring #colorSettings .checkRow{margin:0}
   <p>«Глубина» добавляет всё более мелкие повторения. В «Коралловой короне» растут ветви, в «Морской пене» промежутки заполняются кругами, в «Янтарном лабиринте» линия делает больше поворотов. В «Ледяном кружеве» появляются зубцы, в «Малахитовой роще» разветвляются квадраты, в «Вишнёвом саду» раскрываются маленькие цветы.</p>
   <p>Чудесное число меняет пропорции ветвей, колец, лепестков и других деталей. Угол шага меняет изгибы и наклоны внутри сектора и поворачивает следующий сектор. Изменение формы видно и при N = 1. Попробуйте «Вариант», чтобы менять форму, сохраняя все три числа и палитру.</p>
   <h3>Цветы и листья</h3>
-  <p>Для 14 цветов и 6 листовых узоров работают те же числа. У георгина «Глубина» добавляет ярусы лепестков, у василька делит соцветия на меньшие, а у клёна усложняет зубцы и прожилки. Начните с N = 1, чтобы рассмотреть отдельный лист. При большем N листья повторяются вокруг центра.</p>
+  <p>Для 14 цветов и 6 листовых узоров работают те же числа. У георгина «Глубина» добавляет ярусы лепестков, у василька делит соцветия на меньшие, а у клёна усложняет зубцы и прожилки. При N = 1 листья собраны из кругов. С увеличением числа листья повторяются вокруг центра.</p>
   <p>Для сравнения разных узоров по одному числу Бога нажмите «Выбрать из таблицы» и выберите строку. Включите «Сохранить N» и переключайте рисунки. Угол и чудесное число сохранятся вместе с N.</p>
   <h3>Вихри по N</h3>
   <p>В рисунках «Сердце бури» и «Золотые завитки» число Бога N задаёт точное количество спиралей. Например, у Перуна N = 13, поэтому будет 13 завитков. «Витки» задают число оборотов каждой спирали от 1 до 5. Чудесное число меняет форму спирали. Ручная правка угла меняет форму и поворот каждого завитка, сохраняя равные промежутки между центрами.</p>
@@ -651,7 +654,7 @@ body.coloring #colorSettings .checkRow{margin:0}
   <p>Для плоских узоров «Экспорт» сохраняет PNG для публикации или векторный SVG для печати. На компьютере нажмите «Сохранить PNG как…» или «Сохранить SVG как…» и укажите папку. Если браузер не поддерживает выбор пути, откроется ссылка с подсказкой.</p>
   <p>На телефоне нажмите «Подготовить PNG» или «Подготовить SVG». В окне «Рисунок готов» можно скачать файл или выбрать место через «Поделиться», если это меню доступно. Чтобы сохранить PNG через меню телефона, нажмите и удерживайте рисунок.</p>
   <p>Чтобы продолжить редактирование позже, выберите «Проект» → «Сохранить проект». Откройте сохранённый файл JSON через то же меню.</p>
-  <p class="shortcuts">Узор 108 · Версия 2.2.1<br>Ctrl + Z · Отменить &nbsp; &nbsp; Ctrl + Y · Повторить<br>Ctrl + S · Сохранить проект &nbsp; &nbsp; Ctrl + O · Открыть<br>Ctrl + E · Экспорт &nbsp; &nbsp; F1 · Справка</p>
+  <p class="shortcuts">Узор 108 · Версия 2.2.3<br>Ctrl + Z · Отменить &nbsp; &nbsp; Ctrl + Y · Повторить<br>Ctrl + S · Сохранить проект &nbsp; &nbsp; Ctrl + O · Открыть<br>Ctrl + E · Экспорт &nbsp; &nbsp; F1 · Справка</p>
  </div>
 </dialog>
 <dialog id="colorDialog" aria-label="Выбор цвета">
@@ -967,7 +970,7 @@ function numberBoard(s,guides,uid,pixels){
  let cells='';
  for(let i=0;i<25;i++){
   const config=tileState(s,i);
-  const tile=artwork(config,guides,uid+'c'+i+'_',cell);
+  const tile=artwork({...config,boardCell:true},guides,uid+'c'+i+'_',cell);
   cells+='<g transform="translate('+(i%5*cell)+' '+(Math.floor(i/5)*cell)+')">'+tile+'<rect width="'+cell+'" height="'+cell+'" fill="none" stroke="'+s.colors[0]+'" stroke-width="1.3"/></g>';
  }
  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+pixels+'" height="'+pixels+'" viewBox="-12 -12 1024 1024">'+(s.transparent?'':'<rect x="-12" y="-12" width="1024" height="1024" fill="'+(s.follow?'#ffffff':s.bg)+'"/>')+cells+'</svg>';
@@ -1033,6 +1036,7 @@ function motifCoordinates(n,alpha,k){
 }
 function artwork(s,guides=false,uid='art',pixels=1200){
  if(s.grid&&designs[s.style].id==='numberNet')return numberBoard(s,guides,uid,pixels);
+ if(isRound(s))return roundArtwork(s,guides,uid,pixels);
  const d=designs[s.style], n=s.n, step=stepOf(s), w=360/n, turn=s.turn, z=s.twist;
  const [a,b,c,e,f,p]=s.colors;
  // With a single copy there is no second ray to rotate. In this case
@@ -7090,6 +7094,1049 @@ function createStudio(){
  return {field,model,render,prepare};
 }
 
+'use strict';
+// A full revolution is always closed. The editable angle controls samples
+// of the trigonometric field, separately from the angular pitch of a ring.
+// Each key maps to the artwork number, original catalogue index and rhythm.
+const roundRecipes={
+ "lotus": [1, 0, "bloom12"],
+ "sun": [2, 1, "sun24"],
+ "tracery": [3, 2, "regal12"],
+ "bud": [4, 3, "rose5"],
+ "curl": [5, 4, "twist8"],
+ "arrows": [6, 5, "rays7"],
+ "loop": [7, 6, "pairs4"],
+ "whirl": [8, 7, "swirl13"],
+ "tulip": [9, 8, "fan11"],
+ "knot": [10, 9, "ripple12"],
+ "prism": [11, 10, "jewel8"],
+ "mosaic": [12, 11, "lace12"],
+ "wave": [13, 12, "vine10"],
+ "bloom": [14, 13, "seeds17"],
+ "ice": [15, 14, "frost6"],
+ "spiral": [16, 15, "tile16"],
+ "trefoil": [17, 16, "rose3"],
+ "eclipse": [18, 17, "eclipse9"],
+ "halves": [19, 18, "moon8"],
+ "hors": [20, 19, "bloom8"],
+ "lada": [21, 20, "rays9"],
+ "stribog": [22, 21, "shell7"],
+ "vey": [23, 22, "strand12"],
+ "numberNet": [24, 23, "nest9"],
+ "rayNet": [25, 24, "sun24"],
+ "seed": [26, 25, "rose6"],
+ "wheel": [27, 26, "swathe10"],
+ "split": [28, 27, "rays24"],
+ "innerTri": [29, 28, "coil3"],
+ "triArc": [30, 29, "apo3"],
+ "twigs": [31, 30, "tree3"],
+ "compass": [32, 31, "rays4"],
+ "orbit": [33, 32, "nest8"],
+ "steps": [34, 33, "cres7"],
+ "needles": [35, 34, "crown8"],
+ "rays": [36, 35, "ripple8"],
+ "quad": [37, 36, "moon4"],
+ "wings": [38, 37, "wings2"],
+ "mesh": [39, 38, "net6"],
+ "shells": [40, 39, "ripple12"],
+ "circles": [41, 40, "lace12"],
+ "hatch": [42, 41, "sun14"],
+ "plume": [43, 42, "plume10"],
+ "silk": [44, 43, "weave9"],
+ "roseglass": [45, 44, "chapel12"],
+ "frost": [46, 45, "fern6"],
+ "knotwork": [47, 46, "knot8"],
+ "luna": [48, 47, "moon8"],
+ "facets": [49, 48, "jewel6"],
+ "kaleido": [50, 49, "tile10"],
+ "reef": [51, 50, "tree9"],
+ "pearls": [52, 51, "apo8"],
+ "hilbert": [53, 52, "coil4"],
+ "crystal": [54, 53, "frost6"],
+ "grove": [55, 54, "fern9"],
+ "sakura": [56, 55, "posy7"],
+ "dragon": [57, 56, "wings6"],
+ "shards": [58, 57, "crown8"],
+ "romanesco": [59, 58, "vine7"],
+ "rug": [60, 59, "net7"],
+ "taiga": [61, 60, "tree8"],
+ "levy": [62, 61, "foam6"],
+ "wax": [63, 62, "net6"],
+ "ginkgo": [64, 63, "fan8"],
+ "fern": [65, 64, "fern7"],
+ "sail": [66, 65, "swathe7"],
+ "gears": [67, 66, "planets12"],
+ "tide": [68, 67, "wave7"],
+ "comet": [69, 68, "sparks15"],
+ "scaleFan": [70, 69, "fish9"],
+ "stormEye": [71, 70, "swirl1"],
+ "filigree": [72, 71, "shell1"],
+ "dahlia": [73, 72, "bloom13"],
+ "poppy": [74, 73, "rose6"],
+ "cornflower": [75, 74, "frost9"],
+ "sunseed": [76, 75, "seeds21"],
+ "pansy": [77, 76, "rose5"],
+ "bells": [78, 77, "vine7"],
+ "damask": [79, 78, "coil7"],
+ "spiderMum": [80, 79, "bloom25"],
+ "clematis": [81, 80, "lace8"],
+ "hortensia": [82, 81, "posy8"],
+ "daisyChain": [83, 82, "bloom18"],
+ "tigerLily": [84, 83, "plume6"],
+ "lotusFire": [85, 84, "rose8"],
+ "passion": [86, 85, "sun10"],
+ "mapleLeaf": [87, 86, "tree7"],
+ "oakLeaf": [88, 87, "fern9"],
+ "monstera": [89, 88, "vine6"],
+ "chestnut": [90, 89, "wings7"],
+ "birchLeaf": [91, 90, "fern12"],
+ "willow": [92, 91, "palm14"],
+ "sixSeal": [93, 92, "seal6"],
+ "sevenShade": [94, 93, "jewel7"],
+ "northSign": [95, 94, "rays4"],
+ "lilacSeal": [96, 95, "seal8"],
+ "lagoonSign": [97, 96, "crown5"],
+ "sixPetals": [98, 97, "seal6"],
+ "amberSign": [99, 98, "sun7"],
+ "windFacet": [100, 99, "rays8"],
+ "lacedSeal": [101, 100, "knot8"],
+ "iceWindow": [102, 101, "chapel8"],
+ "swiftStar": [103, 102, "wings9"],
+ "foldedSilk": [104, 103, "fan16"],
+ "gateStar": [105, 104, "royal7"],
+ "eveningArrow": [106, 105, "trail12"],
+ "snowCut": [107, 106, "frost8"],
+ "radiantArch": [108, 107, "moon12"],
+ "gemStar": [109, 108, "jewel10"],
+ "peacockEye": [110, 109, "plume8"],
+ "iceCut": [111, 110, "jewel13"],
+ "tideFire": [112, 111, "wave8"],
+ "skyChart": [113, 112, "sparks10"],
+ "fireBloom": [114, 113, "rose11"],
+ "auroraVeil": [115, 114, "weave6"],
+ "vineScroll": [116, 115, "twist9"],
+ "jadeKey": [117, 116, "coil5"],
+ "seaSails": [118, 117, "swathe9"],
+ "seaShell": [119, 118, "shell13"],
+ "abbeyRose": [120, 119, "chapel12"],
+ "honeyGlass": [121, 120, "net6"],
+ "cometTail": [122, 121, "trail8"],
+ "mountainLake": [123, 122, "weave12"],
+ "braidedGold": [124, 123, "knot7"],
+ "moonTide": [125, 124, "moon7"],
+ "frostTree": [126, 125, "frost12"],
+ "steppeTulip": [127, 126, "bloom9"],
+ "whirlTile": [128, 127, "tile13"],
+ "silkOrbit": [129, 128, "planets11"],
+ "swallowtail": [130, 129, "wings5"],
+ "lapisArc": [131, 130, "royal9"],
+ "tidalFoam": [132, 131, "wave14"],
+ "mintIce": [133, 132, "frost8"],
+ "thunderGate": [134, 133, "pairs8"],
+ "koi": [135, 134, "scale14"],
+ "dawnLily": [136, 135, "bloom14"],
+ "helix": [137, 136, "strand9"],
+ "stairwell": [138, 137, "coil6"],
+ "puffBall": [139, 138, "seeds8"],
+ "opalDots": [140, 139, "apo10"],
+ "kyoto": [141, 140, "fan11"],
+ "lyre": [142, 141, "lace9"],
+ "crownRuby": [143, 142, "crown14"],
+ "breakingWave": [144, 143, "foam11"],
+ "almond": [145, 144, "plume7"],
+ "autumnTree": [146, 145, "tree7"],
+ "escapement": [147, 146, "seal12"],
+ "papyrus": [148, 147, "palm8"],
+ "basket": [149, 148, "vine12"],
+ "canyon": [150, 149, "wave10"],
+ "starburst": [151, 150, "rays11"],
+ "mandolin": [152, 151, "weave12"],
+ "giltRoof": [153, 152, "chapel6"],
+ "irisFold": [154, 153, "rose9"],
+ "cranes": [155, 154, "wings8"],
+ "candyGlass": [156, 155, "tile8"],
+ "starMap": [157, 156, "planets8"],
+ "amberHalo": [158, 157, "sparks19"],
+ "lotusGate": [159, 158, "bloom12"],
+ "cobaltVane": [160, 159, "swirl12"],
+ "oakHalo": [161, 160, "fern16"],
+ "roseCut": [162, 161, "jewel12"],
+ "rippleGate": [163, 162, "wave8"],
+ "torchHalo": [164, 163, "sun13"],
+ "wovenHalo": [165, 164, "lace12"],
+ "lensHalo": [166, 165, "strand10"],
+ "starArrow": [167, 166, "rays9"],
+ "onyxHalo": [168, 167, "royal12"],
+ "laceHalo": [169, 168, "knot8"],
+ "peachHalo": [170, 169, "posy12"],
+ "bowHalo": [171, 170, "wings10"],
+ "snowHalo": [172, 171, "frost12"],
+ "sunDisk": [173, 172, "moon9"],
+ "tileHalo": [174, 173, "tile12"],
+ "pinwheelHalo": [175, 174, "swathe8"],
+ "bellsHalo": [176, 175, "vine14"],
+ "zigHalo": [177, 176, "crest13"],
+ "fluteHalo": [178, 177, "fan16"],
+ "twinsHalo": [179, 178, "twist12"],
+ "duskHalo": [180, 179, "pairs12"],
+ "coralHalo": [181, 180, "tree14"],
+ "graphiteLace": [182, 181, "seal15"],
+ "inkCrown": [183, 182, "rays11"],
+ "harmony0": [184, 399, "rose7"],
+ "harmony1": [185, 400, "frost10"],
+ "harmony2": [186, 401, "posy8"],
+ "harmony3": [187, 402, "bloom16"],
+ "harmony4": [188, 403, "tree11"],
+ "harmony5": [189, 404, "rose8"],
+ "harmony6": [190, 405, "net6"],
+ "harmony7": [191, 406, "seal8"],
+ "harmony8": [192, 407, "jewel8"],
+ "harmony9": [193, 408, "wings12"],
+ "harmony10": [194, 409, "rays10"],
+ "harmony11": [195, 410, "tile12"],
+ "harmony12": [196, 411, "plume9"],
+ "harmony13": [197, 412, "lace13"],
+ "harmony14": [198, 413, "plume6"],
+ "harmony15": [199, 414, "fan12"],
+ "harmony16": [200, 415, "eclipse8"],
+ "harmony17": [201, 416, "plume11"],
+ "harmony18": [202, 417, "vine8"],
+ "harmony19": [203, 418, "twist7"],
+ "harmony20": [204, 419, "wave10"],
+ "harmony21": [205, 420, "vine10"],
+ "harmony22": [206, 421, "twist6"],
+ "harmony23": [207, 422, "trail12"],
+ "harmony24": [208, 423, "weave7"],
+ "harmony25": [209, 424, "sun8"],
+ "harmony26": [210, 425, "lace12"],
+ "harmony27": [211, 426, "knot11"],
+ "harmony28": [212, 427, "weave13"],
+ "harmony29": [213, 428, "wave14"],
+ "harmony30": [214, 429, "chapel8"],
+ "harmony31": [215, 430, "royal9"],
+ "harmony32": [216, 431, "bloom7"],
+ "harmony33": [217, 432, "net10"],
+ "harmony34": [218, 433, "moon6"],
+ "harmony35": [219, 434, "royal10"],
+ "harmony36": [220, 435, "fern10"],
+ "harmony37": [221, 436, "palm11"],
+ "harmony38": [222, 437, "tree8"],
+ "harmony39": [223, 438, "vine14"],
+ "harmony40": [224, 439, "fern6"],
+ "harmony41": [225, 440, "posy9"],
+ "harmony42": [226, 441, "wings7"],
+ "harmony43": [227, 442, "fish8"],
+ "harmony44": [228, 443, "pairs4"],
+ "harmony45": [229, 444, "wings5"],
+ "harmony46": [230, 445, "swirl8"],
+ "harmony47": [231, 446, "plume12"],
+ "harmony48": [232, 447, "jewel7"],
+ "harmony49": [233, 448, "crest9"],
+ "harmony50": [234, 449, "seal8"],
+ "harmony51": [235, 450, "crown12"],
+ "harmony52": [236, 451, "rays12"],
+ "harmony53": [237, 452, "regal6"],
+ "harmony54": [238, 453, "sparks12"],
+ "harmony55": [239, 454, "moon7"],
+ "harmony56": [240, 455, "eclipse9"],
+ "harmony57": [241, 456, "planets7"],
+ "harmony58": [242, 457, "trail6"],
+ "harmony59": [243, 458, "nest9"],
+ "harmony60": [244, 459, "knot5"],
+ "harmony61": [245, 460, "swirl13"],
+ "harmony62": [246, 461, "ripple6"],
+ "harmony63": [247, 462, "knot9"],
+ "harmony64": [248, 463, "swathe8"],
+ "harmony65": [249, 464, "pairs6"],
+ "harmony66": [250, 465, "tree6"],
+ "harmony67": [251, 466, "lace8"],
+ "harmony68": [252, 467, "frost6"],
+ "harmony69": [253, 468, "chapel16"],
+ "harmony70": [254, 469, "foam9"],
+ "harmony71": [255, 470, "frost10"],
+ "harmony72": [256, 471, "bloom12"],
+ "harmony73": [257, 472, "rose5"],
+ "harmony74": [258, 473, "posy6"],
+ "harmony75": [259, 474, "bloom15"],
+ "harmony76": [260, 475, "rose9"],
+ "harmony77": [261, 476, "fan11"],
+ "harmony78": [262, 477, "tile21"],
+ "harmony79": [263, 478, "swathe12"],
+ "harmony80": [264, 479, "tile9"],
+ "harmony81": [265, 480, "swirl18"],
+ "harmony82": [266, 481, "wave12"],
+ "harmony83": [267, 482, "shell14"],
+ "harmony84": [268, 483, "moon8"],
+ "harmony85": [269, 484, "strand12"],
+ "harmony86": [270, 485, "pairs9"],
+ "harmony87": [271, 486, "strand8"],
+ "harmony88": [272, 487, "weave8"],
+ "harmony89": [273, 488, "ripple9"],
+ "harmony90": [274, 489, "sun15"],
+ "harmony91": [275, 490, "rays20"],
+ "harmony92": [276, 491, "sun12"],
+ "harmony93": [277, 492, "eclipse16"],
+ "harmony94": [278, 493, "regal8"],
+ "harmony95": [279, 494, "sun32"],
+ "harmony96": [280, 495, "vine9"],
+ "harmony97": [281, 496, "knot12"],
+ "harmony98": [282, 497, "weave10"],
+ "harmony99": [283, 498, "plume16"],
+ "harmony100": [284, 499, "wings6"],
+ "harmony101": [285, 500, "bloom5"],
+ "harmony102": [286, 501, "wave5"],
+ "harmony103": [287, 502, "trail7"],
+ "harmony104": [288, 503, "swirl9"],
+ "harmony105": [289, 504, "sun16"],
+ "harmony106": [290, 505, "weave6"],
+ "harmony107": [291, 506, "sparks18"]
+};
+const circlePalettes={405:['#241634','#7f3530','#db7926','#ffba39','#ffe784','#fff8d0'],442:['#142844','#ab3036','#f97729','#ffad47','#f9dd7d','#fff6c8'],438:['#152e35','#25684b','#709252','#dfba56','#ffd87a','#ffffe4']}
+function isRound(s){
+ return s.n===1&&!s.grid&&!designs[s.style].solid;
+}
+function effectiveColors(s){
+ const original=designs[s.style].colors,alternate=circlePalettes[s.style];
+ return alternate&&isRound(s)&&s.colors.every((c,i)=>c===original[i])?alternate:s.colors;
+}
+function roundArtwork(s,guides,uid,pixels,measure=false){
+ const design=designs[s.style], [ix,id,recipe]=roundRecipes[design.id]
+ const [type,num]=recipe.match(/[a-z]+|\d+/g)
+ const {PI,sin,cos,abs,hypot,atan2,atan,tan,sqrt,pow,min,max,log,floor,round,ceil,exp}=Math
+ const {n}=s, k=ratioOf(s), angle=stepOf(s), colors=effectiveColors(s)
+ const T=2*PI,A=T,alpha=angle*PI/180
+ const seedAngle=design.id==='kaleido'?(s.seed-173)*2.3999632297:0
+ const winding=s.twist*PI/180
+ const detail=s.depth-design.depth
+ const simplicity=max(0,-detail)/max(1,design.depth-1)
+ const minDetail=.38+1.25*simplicity
+
+const m=n*+num,B=A/m
+function field(x){
+ let s=sin(x),c=cos(x)
+ if(abs(s)<1e-12)s=0
+ if(abs(c)<1e-12)c=0
+ const u=c===0?1:2*atan(abs(tan(x)))/PI, q=s===0?null:abs(c/s),v=q===null?1:q/(1+q)
+ return {s,c,u,v,z:.43*s+.29*c+.24*u-.31*v}
+}
+const f=j=>field(alpha*(j+1/k)/(k*m))
+const b=field(alpha),v=design.v??(id*17+floor(id/9))%6
+const h=f((ix*31+v)%m+.31*v),l=f(.154*m+ix%5),t=f(m*(.3+.1*v))
+const U=.48+.28*h.s+.23*l.c-.225*t.u+.15*h.v+.08*b.z
+const V=.39+.235*t.s+.22*h.c+.17*l.u-.15*t.v+.08*b.c
+const a0=winding*.35+seedAngle+simplicity*B*.35-PI/2+(U-.43)*B*.46+B*(.14*b.s+.065*b.u+.26*l.z-.1*b.v)+.118*t.z
+const R=458+6*b.v+5*U+6*V, inner=id>=157&&id<=180||[92,93,95,96,97,98,181,182].includes(id)
+const regularHole=inner?R*((id===181||id===182?.239:.321)+.076*U+.045*V):0
+// The star diameter in the ordinary renderer has different initial values.
+// Leave the saved setting intact so switching back restores the other design.
+const star=isLattice(id)
+const aperture=s.roundDiameter??(s.diameter!==design.diameter?s.diameter:null)
+if(measure)return aperture??regularHole/R*100
+const hole=star&&aperture!=null?R*aperture/100:
+  star?regularHole:regularHole*s.span/100
+const spread=regularHole&&!star?1:1+(s.span-100)*(s.span<100?.005:.00065)
+
+const mix=(a,c,y)=>'#'+[1,3,5].map(i=>round(parseInt(a.slice(i,i+2),16)*(1-y)+parseInt(c.slice(i,i+2),16)*y).toString(16).padStart(2,'0')).join('')
+let [c0,c1,c2,c3,c4,c5]=colors
+let ink=mix('#050e22',c0,.3),paper=mix('#fffbf1',c5,.24),deep=mix(ink,c1,.32),gold=mix('#efb754',c4,.2),light=mix('#fff0b9',c5,.45)
+const night=([0,1,4,7,9,14,17,21,22,26,42,43,44,45,50,51,53,55,58,61,66,68,70,72,74,75,79,82,84,85,88,91,99,106,119,134].includes(id)
+ || (id>=100&&((ix*23%9)<5||['sun','planets','trail','sparks','eclipse'].includes(type))))&&![181,182].includes(id)
+const base=night?ink:paper,line=night?mix(gold,c5,.45):mix('#894416',c1,.42),accent=night?c4:c1,air=night?c5:c0
+let teal=mix(c2,'#29d1bc',.71)
+const ruby=mix(c2,'#f26248',.64)
+const Grad=[
+ [c1,deep,ink],[c5,paper,mix(c4,paper,.37)],[c5,c4,c3,c2,c1],[c5,c3,c2,c1,c0],[light,'#ffda7d','#db882e','#834320'],[c5,teal,c2,deep],[c4,c3,c2],[c3,c2,c1,ink],[light,c3,ruby,c1],[c5,c4,gold,c1],[ink,c1,c2,c3],[ink,c0,c1,c3,light],[c5,mix(c5,c3,.26),c3],[teal,c1,ink],[paper,c4,light,'#cf8d42'],[c1,deep,c2,ink],
+ [gold,c2,c0],[ink,c1,c2,teal,light],[c2,c1,c0,ink,c2],[c4,c3,c1,deep]
+]
+let face=night?0:1
+if([3,12,18,36,55,76,96,126,148,420,453].includes(id))face=night?13:12
+const C=['#fff1cb',gold,c1,c2,c3,c4,c5,teal]
+const used=new Set(),arr=[]
+const emit=(x,y,r,f,w=0)=>{
+ if(r<.38||w<0||w>=r||r<minDetail)return
+ if(typeof f==='number')used.add(f)
+ arr.push([x,y,r,f,w])
+}
+const disk=(p,r,f,x=0,y=0)=>emit(p.x+x*p.r,p.y+y*p.r,r*p.r,f)
+const rim=(p,r,f,w)=>emit(p.x,p.y,r*p.r,f,min(w*p.r,r*p.r*.45))
+const pt=(x,y,r)=>({x,y,r})
+const sub=(p,x,y,r)=>pt(p.x+p.r*x,p.y+p.r*y,r*p.r)
+const polar=(p,u,a,r)=>sub(p,u*cos(a),u*sin(a),r)
+const range=(q,fn)=>{for(let j=0;j<q;j++)fn(j,j/q)}
+const halo=(p,u,count,size,color,phase=0,fn=null)=>{
+ const sz=min(size,u*sin(PI/count)*.944)
+ range(count,(j,z)=>{
+  let q=polar(p,u,phase+z*A,sz)
+  if(fn)fn(q,j,phase+z*A)
+  else disk(q,1,Array.isArray(color)?color[j%color.length]:color)
+ })
+}
+const toned=(i,c=[3,5,4,2,8,10])=>c[((i%6)+6)%6%c.length]
+const bead=(p,f=3,style=0,ang=0)=>{
+ let r=p.r;if(r<.42)return
+ 
+ if(simplicity&&r<36*simplicity)style=0
+ if(r<4.7){disk(p,1,typeof f==='number'?[c4,c3,c2,c3,gold,teal,c3,c2,ruby,gold,c2,c3,c5,teal,c4,c2,gold,c3,c2,c3][f]:f);return}
+ if(style===0){disk(p,1,f);return}
+ if(style===1){disk(p,1,f);disk(p,.65,base);return}
+ if(style===2){disk(p,1,gold);disk(p,.88,ink);disk(p,.71,f);if(r>23)disk(p,.245,14);return}
+ if(style===3){disk(p,1,f);disk(p,.68,ink,.17*cos(ang),.17*sin(ang));disk(p,.39,4,.31*cos(ang),.31*sin(ang));return}
+ if(style===4){disk(p,1,f);rim(p,.81,c5,.043);disk(p,.53,deep);disk(p,.34,gold);disk(p,.21,ink);return}
+ if(style===5){disk(p,1,f);disk(p,.23,c5,.37*cos(ang),.37*sin(ang));return}
+ if(style===6){disk(p,1,f);disk(p,.83,base);disk(p,.62,f);if(r>14)disk(p,.42,base);return}
+ if(style===7){disk(p,1,ink);rim(p,.996,gold,.071);halo(p,.688,10,.149,f,ang);disk(p,.452,f);return}
+ if(style===8){disk(p,1,f);rim(p,.88,light,.046);halo(p,.65,13,.105,ink,ang);disk(p,.45,ink);disk(p,.314,14);return}
+ disk(p,1,f)
+}
+function medal(p,mode,f=3,a=0){
+ if(p.r<15){bead(p,f,mode%6,a);return}
+ let q=5+(ix+v)%6
+ if(mode===0)bead(p,f,8,a)
+ if(mode===1){
+  disk(p,1,18);rim(p,.99,gold,.026);rim(p,.923,c5,.011)
+  halo(p,.685,q,.205,0,a,(q,j)=>bead(q,j%2?14:f,0))
+  bead(sub(p,0,0,.425),f,4)
+ }
+ if(mode===2){
+  disk(p,1,f)
+  range(8,i=>rim(p,.91-i*.098,i%2?ink:light,.025+.011*i/8))
+  disk(p,.17,14)
+ }
+ if(mode===3){
+  disk(p,1,deep);rim(p,.96,gold,.024);halo(p,.786,q*2,.094,f,a)
+  halo(p,.772,q*2,.048,gold,a+PI/q)
+  bead(sub(p,0,0,.628),f,2)
+ }
+ if(mode===4){
+  disk(p,1,4);disk(p,.95,f)
+  for(let i=0;i<4;i++){
+    let ang=a+.44*i,off=.129+i*.012
+    p=polar(p,off,ang,.801-.011*i);disk(p,1,[ink,c3,c1,light][i])
+  }
+  bead(sub(p,0,0,.86),f,2)
+ }
+ if(mode===5){
+   disk(p,1,ink);rim(p,.972,c3,.038)
+   const c=sin(PI/q),s=.89*c/(1+c)
+   halo(p,.903-s,q,s*.96,null,a,(c,j)=>bead(c,j%3?f:4,5,a))
+   disk(p,.86-2*s,14);disk(p,.77-2*s,10)
+ }
+ if(mode===6){
+   disk(p,1,11);rim(p,.98,gold,.024)
+   halo(p,.86,q*4,.033,light,a)
+   halo(p,.67,q*2,.103,c4,a)
+   disk(p,.514,ink);disk(p,.393,f);disk(p,.258,ink);disk(p,.106,4)
+ }
+}
+function shells(p,mode,c=2,a=0){
+ const q=5+(ix+2*v)%5
+ if(p.r<29){bead(p,c,mode%7,a);return}
+ if(mode===0){medal(p,4,c,a);return}
+ if(mode===1||mode===2){
+   disk(p,1,c);rim(p,.946,light,.021)
+   const x=mode===1?.62:.45,sz=.888-x
+   let a1=polar(p,sz,a,x),a2=polar(p,-x,a,sz*.93)
+   disk(a1,1,ink);disk(a1,.91,mode===1?5:4)
+   bead(sub(a1,0,0,.615),c,2,a)
+   bead(a2,14,3,a-PI/2)
+   return
+ }
+ if(mode===3){
+   disk(p,1,c);disk(p,.954,ink)
+   let y=sub(p,0,0,.954)
+   range(11,j=>{y=polar(y,.107,a+j*U*.454,.856);disk(y,1,[3,11,4,7,5,10][(j+v)%6])})
+   return
+ }
+ if(mode===4){
+   disk(p,1,c);rim(p,.952,light,.019)
+   let vv=polar(p,.183,a,.69)
+   disk(vv,1,ink);disk(vv,.882,5);disk(vv,.765,deep);disk(vv,.641,4)
+   let pupil=polar(vv,.137,a,.478)
+   disk(pupil,1,10);disk(pupil,.71,ink);disk(pupil,.198,light,.29*cos(a+.55),.29*sin(a+.55))
+   halo(polar(p,.183,a,1),.568,q*3,.024,c5,a)
+   return
+ }
+ if(mode===5){
+   disk(p,1,c);disk(p,.918,ink);rim(p,.845,gold,.023)
+   let r1=.789/(1+sin(PI/q)),size=.788-r1
+   halo(p,r1,q,size*.96,null,a,(q,j,t0)=>bead(q,c,3,t0+PI/2))
+   medal(sub(p,0,0,r1-size-.03),2,4,a)
+   return
+ }
+ medal(p,mode%7,c,a)
+}
+// Each room contains separate circular cells. Child cells have a strict circular boundary.
+function room(p,start=0){
+ const balls=[],R=p.r
+ function put(x,y,r,least=.45){
+   const len=hypot(x,y)
+   let s=min(r,R-len)
+   if(start)s=min(s,len-start)
+   if(s<least)return
+   for(const u of balls){
+    let dx=x-u[0],dy=y-u[1],z=s+u[2]+.58
+    if(abs(dx)>=z||abs(dy)>=z)continue
+    s=min(s,sqrt(dx*dx+dy*dy)-u[2]-.58)
+    if(s<least)return
+   }
+   balls.push([x,y,s])
+   return pt(p.x+x,p.y+y,s)
+ }
+ function get(l,a,r,least){a+=winding*(l/R)**2;return put(l*cos(a),l*sin(a),r,least)}
+ function set(q,L,size,offset,fn,least=.45){
+   range(q,(i,t)=>{let ang=offset+A*t,c=get(L,ang,min(size,L*sin(PI/q)*.967),least);if(c)fn(c,i,ang)})
+ }
+ return {put,get,set,p,start,balls}
+}
+let canvas=pt(0,0,R)
+const edgeType=id===17?0:(ix*13+v)%7
+const trim=simplicity>=.5?6:[14,23,36,19,47,29,10][edgeType]+2*U
+const rmax=R-trim-3.5,rmin=hole?hole+9:0
+if(hole){
+ emit(0,0,R,base,R-hole)
+ emit(0,0,hole+4,line,2.4)
+ emit(0,0,hole+7,accent,1.13)
+}else disk(canvas,1,face)
+function frame(){
+ const P=canvas
+ const ring=(x,c,sw)=>emit(0,0,R-x,c,sw)
+ const dot=(x,q,s,c,offset=0)=>halo(P,1-x/R,q,s/R,c,offset)
+ ring(.62,night?gold:ink,edgeType===6?3:2.9)
+ if(simplicity>=.5)return
+ if(edgeType===0){ring(6.5,accent,1.42);ring(11,line,1.4)}
+ if(edgeType===1){dot(11,12*m+54,4,[line,c3],a0);ring(18,line,2)}
+ if(edgeType===2){ring(6.1,line,1.7);dot(19.3,7*m+45,8.8,[3,4,5],a0);ring(31,line,2.5)}
+ if(edgeType===3){ring(5.7,gold,6.7);ring(15,accent,1.6)}
+ if(edgeType===4){ring(6,accent,1.8);dot(23,m*3+16,12,[5,4,3,14],a0);ring(39,line,1.9);ring(43,accent,1.5)}
+ if(edgeType===5){ring(6,gold,1.5);dot(14,10*m+60,3.2,line,a0);ring(21,accent,4.6)}
+ if(edgeType===6)ring(6.8,accent,1.5)
+}
+if(!hasFrame(id)||s.border||!framedStars.includes(design.id))frame()
+const world=room(pt(0,0,rmax),rmin)
+const pick=(j=0,arr=[3,5,4,2,10,8])=>arr[(j+v+ix)%arr.length]
+function core(r,mode=ix%7,clr=pick()){
+ if(hole)return
+ let p=world.put(0,0,r)
+ if(p)medal(p,mode,clr,a0)
+}
+
+
+const renderers={}
+function outerSeeds(rr,wd,cnt,off,style=0,color=3) {
+ world.set(cnt,rr,wd,off,(p,j,a)=>bead(p,Array.isArray(color)?color[j%color.length]:color,style,a))
+}
+function spill(rows,N,shift=.16,brush=0,limit=0){
+ // Fine pearls are placed only where room remains.
+ const first=max(limit,rmin+4,12),dr=(rmax-first)/rows
+ range(rows,(i,t)=>{
+  const u=first+dr*(i+.5)
+  world.set(N,u,dr*.459,a0+(i%2)*PI/N+B*shift*sin(PI*t*3),(p,j,ang)=>{
+   bead(p,brush===0?line:brush===1?pick(i):[c3,accent,gold][i%3],i%3===2?1:0,ang)
+  },1.52)
+ })
+}
+function gardens(){
+ const small=type==='rose',seeds=type==='seeds',posy=type==='posy'
+ let b0=hole?rmin:rmax*(seeds?.49+.09*U:small?.145+.16*V:posy?.16:.095+U*.12)
+ if(seeds){
+   let p=world.put(0,0,b0)
+   disk(p,1,15);rim(p,.986,gold,.013)
+   const d=room(sub(p,0,0,.94)),cnt=round(295+110*U)
+   const ph=A/((1+sqrt(1+2*k))/2)**2
+   range(cnt,(j,t)=>{
+    const z=d.get(d.p.r*sqrt(t+.0006),ph*j,d.p.r/sqrt(cnt)*.807)
+    if(z)bead(z,t<.34?c2:t<.78?4:14,(j%8===0?5:0))
+   })
+ }else core(b0,small?6:(v+2)%7,[4,3,5,9][ix%4])
+ let s=sin(PI/m),size=min((rmax-b0)*.49,rmax*s/(1+s))
+ let flowerPos=b0+(rmax-b0)*(small?.607:.636)
+ if(small||posy)flowerPos=rmax-size-2
+ const bud=(p,c,ang)=>{
+   disk(p,1,c);rim(p,.937,light,.022)
+   let scale=.759,offset=.136
+   range(6,(i,j)=>{
+    let q=polar(p,offset,ang+PI+.19*(1-j)*l.z,scale)
+    disk(q,1,[10,c1,3,8,10,4][(i+v)%6])
+    offset+=scale*.162;scale*=.792
+   })
+ }
+ if(small||posy){
+  world.set(m,flowerPos,size*.976,a0,(p,i,ang)=>{
+   if(posy){
+    disk(p,1,night?deep:12)
+    const col=[3,6,2,9][i%4]
+    halo(p,.671,6,.299,null,ang,(p,j,x)=>bud(p,col,x))
+    medal(sub(p,0,0,.319),0,4,ang)
+   }else bud(p,id===73?8:(v===2?6:3),ang)
+  })
+  let d=sin(PI/m),secD=(rmax+flowerPos*cos(PI/m))*.5
+  world.set(m,secD,size*.46,a0+B/2,(p,i,ang)=>bead(p,posy?4:5,4,ang))
+  for(let j=0;j<4;j++){
+   let rr=(flowerPos-size)*(1-j*.202)
+   world.set(m,rr,rr*sin(B/2)*.9,a0+B*(.5+.35*j),(p,i,ang)=>bead(p,pick(j),j%2===0?2:0,ang))
+  }
+  spill(16,m*5,.17,1)
+ }else{
+  let q=seeds?3:v%4+3,r=rmax
+  for(let i=0;i<q;i++){
+    let t=i/q,sz=min((r-b0)*(.62/(q-i)),r*s/(1+s))
+    if(sz<2)break
+    let dose=i===0?.965:.918
+    let ph=a0+B*((id===72?.42: .495)*i+.24*sin(t*PI)*h.s)
+    world.set(m,r-sz,sz*dose,ph,(p,j,ang)=>{
+     if(id===0||id===84||id===72)bud(p,([3,6,5,2])[i%4],ang)
+     else bead(p,seeds?4:([6,3,8,2,5,9][(i+v)%6]),seeds?5:[3,4,0,5,2][(i+v)%5],ang)
+    })
+    r-=sz*(1.75+.13*l.s)
+  }
+  spill(17,m*3,.21,2)
+ }
+}
+for(let s of ['bloom','rose','posy','seeds'])renderers[s]=gardens
+function solar(){
+ let q=m,R0=hole?rmin:(type==='sun'?.25:type==='crown'?.44:.18)*rmax*(.86+.32*V)
+ if(type==='rays')q=m<7?m*2:m
+ core(R0,ix%7)
+ const count=type==='sun'?12+ix%9:type==='crown'?6:8+v
+ let dr=(rmax-R0)/count
+ for(let i=0;i<count;i++){
+   const t=(i+.5)/count,rr=R0+t*(rmax-R0)
+   let stagger=type==='crown'?sin(PI*t)*.32:type==='sun'?t*U*.28:0
+   world.set(q,rr,dr*.48,a0+A/q*stagger,(p,j,ang)=>{
+    let pulse=(type==='sun'?.91:.68)+.24*sin(t*T-.8)
+    let sz=(type==='rays'?.3+.7*sin(PI*t)**.72:pulse)
+    bead(sub(p,0,0,min(1,sz)), t<.32?5:t<.68?3:4,(type==='sun'?0:type==='rays'?5:3),ang)
+   })
+ }
+ let jmax=type==='crown'?3:2
+ for(let i=0;i<jmax;i++){
+  const rr=rmax-(rmax-R0)*(.186+.24*i)
+  world.set(q,rr,(rmax-R0)*.16,a0+PI/q,(p,j,ang)=>{
+    if(type==='rays')bead(p,5,2,ang)
+    else shells(p,(v+i)%6,i%2?14:3,ang)
+  })
+ }
+ if(type!=='rays'||id>99)spill(18,q*2,.084,2)
+}
+for(let s of ['sun','rays','crown'])renderers[s]=solar
+function necklace(){
+ let layers=type==='ripple'?3:1+v%2,q=m,sz=sin(PI/m)
+ let hi=rmax
+ for(let i=0;i<layers&&hi>rmin+18;i++){
+   let r=min((hi-rmin)*.494,hi*sz/(1+sz)),rr=hi-r
+   world.set(q,rr,r*.974,a0+i*B*(.5+.11*l.c),(p,j,ang)=>{
+    let col=i%2?4:pick(j%(q%3===0?3:q%2===0?2:1))
+    if(type==='plume')shells(p,4,[2,5,6,4,7,3][v],ang+(id===42?0:h.z))
+    if(type==='moon')shells(p,1,[2,4,6,9,5,2][v],ang+(id===47?1.3:.5+U))
+    if(type==='jewel')medal(p,(ix+i+1)%7,col,ang)
+    if(type==='ripple')medal(p,2,col,ang)
+    if(type==='seal'||type==='regal')shells(p,(i+v)%6,col,ang)
+    if(type==='strand')bead(p,col,(ix%4)+2,ang)
+    if(type==='chapel'||type==='royal')shells(p,type==='royal'?3:5,col,ang+V)
+    if(type==='pairs'||type==='wings')shells(p,2,col,ang+PI/2)
+   })
+   let outer=hi-r*.32
+   world.set(q,outer,r*.35,a0+i*B*(.5+.11*l.c)+B*.5,(p,j,ang)=>bead(p,type==='plume'?4:5,2,ang))
+   hi=hi-2*r-2
+ }
+ if(!hole&&hi>12){
+  if(type==='ripple')core(hi*.94,2)
+  else if(type==='royal'||type==='regal'||type==='chapel'||type==='plume'){
+    let base=world.put(0,0,hi-2)
+    if(base){
+      disk(base,1,night?0:12);rim(base,.97,gold,.027)
+      halo(base,.676,q,.248,null,a0+B*.5,(p,j,ang)=>shells(p,(v+3)%6,3,ang))
+      halo(base,.874,q,min(.064, .39*sin(PI/q)),4,a0)
+      medal(sub(base,0,0,.398),ix%7,2,a0)
+    }
+  }else core(hi*.95,(ix+v)%7)
+ }
+ if(type==='strand'||type==='plume'||type==='royal'||type==='seal'||type==='wings')spill(21,m*5,.023,2)
+}
+for(let s of ['plume','moon','jewel','ripple','seal','regal','strand','chapel','royal','pairs','wings'])renderers[s]=necklace
+function nested(){
+ let q=m,sz=sin(PI/q)
+ function place(p,level,ang,clr){
+  if(level===0||p.r<19){bead(p,clr,id===32?6:2,ang);return}
+  disk(p,1,level%2?ink:c1);rim(p,.981,gold,.015)
+  let S=.938*sz/(1+sz)
+  halo(p,.938-S,q,S*.959,null,ang,(p,j,a)=>place(p,level-1,a+B*U,[3,4,5,14][(j+level)%4]))
+  place(sub(p,0,0,.925-2*S),level-1,ang+B*.5,4)
+ }
+ place(sub(canvas,0,0,rmax/R),id===32?4:3,a0,5)
+}
+renderers.nest=nested
+function pack(){
+ let q=m,limit=rmax
+ // Signed enclosing circle of curvature -1, center circle of curvature (1+sin)/(1-sin).
+ const sz=sin(B/2)/(1+sin(B/2)),dist=1-sz,C=1-2*sz
+ function circ(x,y,r){return {x,y,r,k:1/r}}
+ function place(p,i,a){
+  let rr=p.r*limit
+  if(rr<2.4)return
+  let pp=world.put(p.x*limit,p.y*limit,rr*.963-.49)
+  if(!pp)return
+  let col=[3,5,2,4,8,9,14,3][(i+v)%8]
+  if(rr>61)shells(pp,(i+v)%6,col,a)
+  else bead(pp,col,(i+v)%5,a)
+ }
+ function fill(a,b,c,x,j,ang){
+  if(j>6)return
+  let u=2*(a.k+b.k+c.k)-x.k
+  let y=circ((2*(a.x*a.k+b.x*b.k+c.x*c.k)-x.x*x.k)/u,(2*(a.y*a.k+b.y*b.k+c.y*c.k)-x.y*x.k)/u,1/u)
+  if(limit/u<3.55||u<0)return
+  place(y,j,ang)
+  fill(a,b,y,c,j+1,ang);fill(a,c,y,b,j+1,ang);fill(b,c,y,a,j+1,ang)
+ }
+ const cen=circ(0,0,C),outside=circ(0,0,-1),ring=Array.from({length:q},(_,i)=>circ(dist*cos(a0+i*B),dist*sin(a0+i*B),sz))
+ if(type==='foam'){
+   let D=world.put(0,0,C*limit*.98)
+   if(D){disk(D,1,ink);halo(D,.68,7,.255,null,a0,(p,j,t)=>medal(p,j%5,3,t));medal(sub(D,0,0,.376),1,4,a0)}
+ }else place(cen,3,a0)
+ range(q,i=>place(ring[i],0,a0+B*i))
+ range(q,i=>{
+   let x=ring[i],y=ring[(i+1)%q]
+   function triangle(o,dir){
+     let t=a0+(i+.5)*B,l=dist*cos(B/2)
+     let s=(1-dir*o.r)/(1-dir*l)
+     let radius=o===outside?(dist*dist-sz*sz+1-2*l)/(2*(1+sz-l)):(dist*dist+C*C-2*C*l-sz*sz)/(2*(l+sz-C))
+     let rho=o===outside?1-radius:C+radius
+     const z=circ(rho*cos(t),rho*sin(t),radius)
+     place(z,1,t)
+     fill(x,y,z,o,2,t);fill(o,x,z,y,2,t);fill(o,y,z,x,2,t)
+   }
+   triangle(outside,1);triangle(cen,-1)
+ })
+}
+renderers.apo=renderers.foam=pack
+
+
+function eclipse(){
+ let scale=id===17?.69:id===492?.55:.477+.132*U
+ const rr=rmax*scale,p=world.put(0,0,rr)
+ const phi=a0+(id===492?0:PI*(.54+V)),d0=id===17?.181:id===455?.28:.36
+ disk(p,1,id===492?4:9)
+ rim(p,.985,light,.012)
+ const sun=polar(p,d0,phi,.94-d0)
+ disk(sun,1,id===415?5:id===492?8:0)
+ if(id===415){
+   disk(sun,.911,ink);halo(sun,.808,48,.035,gold);medal(sub(sun,0,0,.727),6,5,a0)
+ }else if(id!==492){
+   let star=room(sub(sun,0,0,.957));range(91,(i,f)=>{
+    let j=A*1.618033*i,a=star.get(sun.r*.84*sqrt(f),j,i%9===0?7:1+i%3)
+    if(a)bead(a,i%3===1?gold:c5,i%9===0?5:0)
+   })
+   rim(sun,.95,gold,.006)
+ }else{
+   for(let i=0;i<11;i++){
+    const c=polar(sun,.043*i,phi,.97-i*.086)
+    rim(c,1,i%2?ink:light,.014)
+   }
+ }
+ let belt=room(p)
+ belt.put(sun.x,sun.y,sun.r+6)
+ range(3,(i,t)=>{
+   const line=.965-(i+.5)*d0*.53
+   belt.set(48+i*4,rr*line,rr*.048,a0,(c,j,a)=>bead(c,i===0?ink:4,i%3,a))
+ })
+ range(id===17?8:10,(i,t)=>{
+  let q=m*3,u=rr+(rmax-rr)*(.04+t*.99)
+  outerSeeds(u,(rmax-rr)*.041*(1-.32*t),i%2===0?q:q*2,a0+t*B*(.393+U*.331),0,[line,c3,gold])
+ })
+}
+renderers.eclipse=eclipse
+function spiral(){
+ const single=m===1
+ if(type==='coil'){
+  let limit=27+floor(V*15)
+  let disk0=world.put(0,0,rmax*.999)
+  for(let i=0;i<limit;i++){
+    let t=i/limit,p=staticAngle(t),q=.86+.069*U
+    disk(disk0,1,[7,11,4,0,6,5,0,17][(i+v)%8])
+    if(disk0.r>90)rim(disk0,.988,light,.005)
+    disk0=polar(disk0,(1-q)*.72,p,q)
+  }
+  medal(disk0,1,4)
+  function staticAngle(t){return a0+(1+.25*v+.31*V)*A*(t+.078*sin(t*A))}
+  return
+ }
+ let r0=hole?rmin:(single?R*.05:R*(.066+.059*V))
+ if(!hole)core(r0,v%7,5)
+ if(single){
+  const sections=type==='swirl'?3.41:2.24
+  range(285,(i,t)=>{
+   let z=1-t,l=r0+R*.065+(rmax-r0-R*.126)*z
+   let phi=a0+A*sections*(t+.027*sin(t*A))+t*h.z
+   let w=type==='swirl'?6+27*z:5+37*z*z
+   let c=world.get(l,phi,w,w*.64)
+   if(c)bead(c,type==='swirl'?([5,3,2,4,6,8][floor(t*5.999)]):4,i%3===1?5:2,phi)
+  })
+  for(let z of [-1,1])range(320,(i,t)=>{
+    let l=r0+R*.065+(rmax-r0-R*.126)*(1-t)+z*(11+32*(1-t))
+    const phi=a0+A*sections*(t+.027*sin(t*A))+t*h.z
+    let p=world.get(l,phi,1.51+3.3*(1-t))
+    if(p)bead(p,z===1?gold:accent)
+  })
+  spill(15,46,.06,2,r0)
+  return
+ }
+ let q=type==='swathe'?13:type==='shell'?25:18
+ let sw=(.84+.72*U)*PI,sgn=v%2?1:-1
+ for(let i=0;i<q;i++){
+    let t=i/q,turn=sgn*sw*pow(t,1.15+V*.4)
+    let rad=rmax-(rmax-r0)*(.046+.954*t)
+    let w=min((rmax-r0)/q*.531*(1+.093*cos(3*t)),rad*sin(PI/m)*.86)
+    let mult=type==='swirl'?1:type==='shell'?2:3
+    range(mult,(j,dt)=>{
+      world.set(m,rad,w*(j===0?1:.772),a0+turn+B*dt*.85,(p,index,ang)=>{
+       let cl=type==='swirl'?pick(index):type==='shell'?pick(floor(t*4)+j):[4,3,5][j]
+       bead(p,cl,j>0?1:(type==='swirl'?2:5),ang+1.3)
+      },1.25)
+    })
+ }
+ if(type==='swirl')spill(23,m*4,.34,2)
+}
+for(const key of ['swirl','swathe','shell','coil'])renderers[key]=spiral
+function weave(){
+ const type1=type==='knot',type2=type==='lace',waltz=type==='weave'
+ const loops=type1?3:type2?1:2
+ const bands=type1?3:5+v%4
+ const au=rmax-rmin,lo=rmin+au*(type2?.28:.123+.11*V),hi=rmax-.022*au
+ const mid=(lo+hi)*.5,amp=(hi-lo)*.5,delta=min(12,.87*au*.25/bands)
+ if(!hole)core(lo*.88,v,5)
+ const q=type1?44:36
+ for(let f1=0;f1<loops;f1++){
+  for(let i=0;i<bands;i++){
+    const t=i/(bands-1),ph=type1?f1*A/loops:waltz?f1*PI*.71:(f1*PI)
+    let a=i*.053*(1+.41*U)
+    range(q,(j,w)=>{
+      let arg=w*A+ph+a
+      let rr=mid+amp*.707*cos(arg)+delta*(i-bands/2)
+      let phi=a0+w*B+B*(waltz?.12*sin(w*A+t)+f1*.133:type1?.104*sin(w*A+ph):.022*sin(w*2*A))
+      let sz=(type1?4.45:3.42)*(1+.35*sin(arg))
+      world.set(m,rr,sz,phi,(p,ix1,ang)=>{
+        let c=type1?[gold,c3,teal][f1]:type2?mix(c1,c4,t):f1?(night?gold:teal):mix(c2,air,t)
+        bead(p,c,0)
+      },.87)
+    })
+  }
+ }
+ if(type2||type==='crest'||type1){
+  world.set(m,rmax*.871,rmax*.106,a0+B*.51,(p,j,a)=>bead(p,type2?4:5,2,a))
+  world.set(m,(rmax+lo)*.452,rmax*.188,a0,(p,j,a)=>medal(p,v,5,a))
+ }
+}
+for(let key of ['weave','wave','crest','knot','lace'])renderers[key]=weave
+function stars(){
+ if(type==='trail'){
+   core(51+19*V,6,4)
+   range(m,(j,f1)=>{
+    let th=a0+f1*A
+    let p=world.get(rmax*.873,th,rmax*.116);if(p)shells(p,(v+2)%6,5,th)
+   })
+   for(let row of [0,-1,1,-2,2,-3,3]){
+    range(42,(j,t)=>{
+     let x=1-t,rad=rmax*(.17+.577*x),ph=a0+(.29+.259*U)*A*t**1.41+B*t*row*.145
+     world.set(m,rad,(.77+x)*max(2,6.42-abs(row)),ph,(p,i,ang)=>bead(p,row===0?4:(row<0?c3:accent),row===0?5:0,ang),1.2)
+    })
+   }
+   return
+ }
+ const P=type==='planets'
+ if(P){
+   let q=5+v,r0=rmax*.21
+   core(r0,5,4)
+   let dr=(rmax-r0)/q
+   range(q,(i,t)=>{
+     let rr=r0+dr*(i+.49),phi=a0+t*A*(1+U*2.11)
+     const w=dr*.41
+     // Isolated dotted orbits, with a gap where the planet sits.
+     const p=world.get(rr,phi,w)
+     if(p)bead(p,pick(i),2,phi)
+     let count=round(1.7*rr)
+     world.set(count,rr,1.5+.67*sin(t*A),a0,(p,j,a)=>bead(p,j%4?line:air),.83)
+     world.set(m,rr,w*.43,phi,(p,j,a)=>bead(p,3,1,a),1.55)
+   })
+   return
+ }
+ let r0=hole?rmin:rmax*.148
+ core(r0,0,4)
+ const dirs=type==='sparks'?5:3
+ for(let j=0;j<dirs;j++){
+  range(25,(i,t)=>{
+   let rate=sin(PI*(t*.8+.144)),rr=r0+(rmax-r0)*(t*.94+.041)
+   world.set(m,rr,1.8+(j%2?3.4:7.21)*rate**2,a0+B*(j/dirs+U*1.14*t+sin(t*T)*.15),(p,j1,a)=>{
+     bead(p,j%2?gold:(i%4===0?c3:3),j%2===0?5:0,a)
+   },1.1)
+  })
+ }
+}
+for(const key of ['planets','trail','sparks'])renderers[key]=stars
+function web(){
+ const q=type==='scale'?10:type==='tile'?7+v:type==='net'?8+v:12
+ if(type==='net'){
+  const dz=2*rmax/(2*q+1),cos0=cos(a0),sin0=sin(a0)
+  for(let i=-2*q;i<=2*q;i++)for(let j=-2*q;j<=2*q;j++){
+   const x=(i+j*.5)*dz,y=j*dz*sqrt(.75),l=hypot(x,y)
+   if(l>rmax-dz*.38)continue
+   let phi=atan2(y,x),spin=(id===38||id===62||id===120)?0:U*1.6*(l/rmax)**2
+   let p=world.get(l,phi+a0+spin,dz*.47)
+   if(p){
+     let f1=sin(l/rmax*A*(.9+V)+cos(6*phi)*.65)
+     let col=f1>.54?4:f1>.079?2:f1>-.6?7:5
+     bead(p,col,id===38?1:v%2?3:2,phi)
+   }
+  }
+ }else{
+   let r0=hole?rmin:R*(.071+.083*l.u)
+   if(!hole)core(r0,3,5)
+   let dr=(rmax-r0)/q
+   range(q,(j,t)=>{
+    let r=rmax-(j+.5)*dr
+    let phi=a0+(type==='scale'?B*.5*j:B*(.22*j+U*sin(t*PI)*1.15))
+    let cnt=type==='scale'?max(6,round(r*T/dr)):m*max(1,round(r*T/dr/m))
+    world.set(cnt,r,dr*.481,phi,(p,i,a)=>{
+     let d=(type==='scale'?cos(m*a+B*j):cos(m*(a-phi)+t*PI*1.46))
+     let col=d>.5?4:d>-.04?3:d>-.76?5:7
+     bead(p,col,type==='scale'?3:j%2?5:2,a+U)
+    })
+   })
+ }
+}
+for(let key of ['net','tile','scale'])renderers[key]=web
+
+
+function fronds(){
+ const isIce=type==='frost',isTree=type==='tree'
+ const small=type==='palm'||type==='fan',fan=type==='fan'
+ let o=hole?rmin:rmax*(.13+.094*V),height=rmax-o
+ core(o,id%7)
+ let q=small?11+v:6+v%4
+ let tw=fan?.88:type==='vine'?.69:isTree?.5*v/5:isIce?0:.13+.25*h.s
+ let units=round(height*.066),ds=height/units
+ // Rows of separate seeds form curling branches between the spokes.
+ for(let i=0;i<units;i++){
+   let t=(i+.5)/units,rr=o+height*t,phi=a0+B*tw*(t*t+(id===12?.47*t:0))
+   world.set(m,rr,.48*ds,phi,(c,j,a)=>bead(c,i%3?4:3,small?0:1,a))
+ }
+ for(let j=q-1;j>=0;j--){
+   let t=(j+.51)/(q+.92),rr=o+height*t,phi=a0+B*tw*(t*t+(id===12?.47*t:0))
+   let length=min(rr*sin(B*.5)*.88,height*.46)
+   for (let side of [-1,1]){
+    let count=small?8:5+(id%4)
+    for(let i=count;i>0;i--){
+     let u=i/count,W=sin(PI*u*.867)*.87+.44
+     let x=rr+(fan?u*.5:sin(u*1.56))*min(length*.51,height*.154),delta=side*atan2(length*u,x),a1=phi+delta
+     let L=hypot(x,length*u)
+     let sz=fan?length*.059:length/count*.48*W
+     if(i===count&&j%2===0&&!small)sz*=1.42
+     world.set(m,L,sz,a1,(p,l,a)=>{
+        let color=isIce?[5,2,4][j%3]:isTree?[2,6,4,8][j%4]:[3,2,6,4][j%4]
+        bead(p,color,i===count?2:0,a)
+     },1.2)
+    }
+   }
+ }
+ for(let j=0;j<(fan?2:5);j++){
+   let t=.976-j*.155
+   world.set(m,o+height*t,height*(isTree?.115:.092),a0+B*(.5+tw*t*t),(p,j0,a)=>{
+    if(isIce)bead(p,2,2,a)
+    else if(fan)bead(p,4,0,a)
+    else bead(p,[2,5,4,8,3][j],v%2===0?8:4,a)
+   },5)
+ }
+ if(isIce||type==='vine')spill(11,m*5,.16,0,o)
+}
+for(let key of ['tree','frost','fern','palm','fan','vine'])renderers[key]=fronds
+function twist(){
+ let r0=hole?rmin:rmax*(.13+.15*V)
+ core(r0,6)
+ let L=(rmax-r0)*.499,cx=L+r0,maxR=min(cx*sin(B/2),L)*.98
+ for(let level=0;level<67;level++){
+   let t=level/67,rr=maxR*(.94-.82*t),a=t*A*(1.19+.36*V)+PI/2
+   let xx=cx+rr*cos(a),yy=rr*sin(a)
+   world.set(m,hypot(xx,yy),maxR*(.063+.017*cos(t*T)),a0+atan2(yy,xx),(p,i,s)=>bead(p,t<.52?accent:line,0,s),1.17)
+ }
+ world.set(m,cx,maxR*.164,a0,(p,i,a)=>bead(p,4,2,a))
+ world.set(m,rmax-(L-maxR)*.55,(L-maxR)*.41,a0,(p,i,a)=>bead(p,5,2,a))
+ range(4,(i,t)=>{
+   let rho=r0+(rmax-r0)*(t+.15)
+   world.set(m,rho,(rmax-r0)*.107,a0+B*.5,(p,j,a)=>bead(p,pick(i),i%2?2:3,a))
+ })
+ spill(14,m*4,.31,1,r0)
+}
+renderers.twist=twist
+function koi(){
+ let q=m,sz=sin(B/2),aa0=a0
+ for(let z=0;z<2;z++){
+   let radius=rmax*[.749,.389][z],sz1=min(radius*sz*.75,rmax*(z?.146:.183))
+   world.set(q,radius,sz1,aa0+z*B*.5,(p,j,a)=>{
+    let eye=[8,5,3,4][(v+z)%4]
+    disk(p,1,eye);rim(p,.95,light,.031)
+    let ang=a+(z?1:-1)*1.36
+    bead(polar(p,.43,ang,.34),14,4,ang)
+    const t1=polar(p,-.46,ang,.385)
+    halo(t1,.647,5,.26,c5,ang)
+    disk(t1,.247,ink)
+   })
+   range(7,(j,t)=>{
+    world.set(q,radius+sz1*(.89+t*.42),sz1*(.258-.17*t),aa0+z*B*.5+(z?-1:1)*B*(.178+t*.532),(p,j,a)=>bead(p,4,0,a))
+   })
+ }
+ core(rmax*.19,3,5)
+}
+renderers.fish=koi
+function crescents(){
+ const q=9+v,rad=rmax*.55
+ core(rmax*.139,5)
+ range(q,(i,t)=>{
+   let rr=rmax*(.199+.756*t),sz=rmax*(.039+.011*t),dphi=.45*B*sin(A*t*.44)
+   world.set(m,rr,sz,a0+dphi,(c,j,a)=>bead(c,3,2,a))
+   range(11,j=>{
+     world.set(m,rr,rmax*.012,a0+dphi+B*(j+1)/12,(c,k,a)=>bead(c,i%2?teal:line,0,a))
+   })
+ })
+}
+renderers.cres=crescents
+
+
+renderers[type]()
+// Outside the ornamental band there is room for an optional circular
+// frame and extra rows. Rows have their own spacing, even at maximum depth.
+const extraFrame=hasFrame(id)&&s.border&&!framedStars.includes(design.id)
+if(extraFrame)emit(0,0,R+5,ink,2.4)
+if(detail>0){
+ const rows=min(detail,6),step=15/rows
+ for(let j=0;j<rows;j++){
+  const r=R+6+(j+.5)*step
+  const q=m*ceil((T*r/(step+6+12/(detail+1)))/m)
+  halo(canvas,r/R,q,min(step*.41,4)/R,[gold,c2,c3],a0+j*PI/q)
+ }
+}
+const rnd=x=>round(x*1000)/1000
+const paint=j=>uid+'rg'+j
+let defs=''
+for(const j of used){
+ const cols=Grad[j]
+ defs+='<radialGradient id="'+paint(j)+'" cx=".5" cy=".5" r=".5"'+(j===4||j===5||j===14?' fx=".33" fy=".32"':'')+'>'
+ defs+=cols.map((c,i)=>'<stop offset="'+rnd(i/(cols.length-1))+'" stop-color="'+c+'"/>').join('')+'</radialGradient>'
+}
+const out=arr.map(([x,y,r,f,w],index)=>{
+ const color=typeof f==='number'?'url(#'+paint(f)+')':f
+ if(w&&!(hole&&index===0)){
+  if(!s.line)return ''
+  w=min(r*.9,w*s.line,w+1)
+ }
+ return '<circle cx="'+rnd(x)+'" cy="'+rnd(y)+'" r="'+rnd(r-w/2)+'" '+(w?'fill="none" stroke="'+color+'" stroke-width="'+rnd(w)+'"':'fill="'+color+'"')+'/>'
+}).join('')
+const bg=s.transparent?'':'<rect width="1024" height="1024" fill="'+s.bg+'"/>'
+const fit=min(spread,498/(R+(detail>0?22:extraFrame?6:0)))
+const numeral=s.boardCell&&s.inscribe?'<circle r="86" fill="#ffffff"/><text x="0" y="40" font-family="Arial, sans-serif" text-anchor="middle" font-size="126" fill="#151923">1</text>':''
+const guide=guides?'<circle r="480" fill="none" stroke="#27555f" stroke-width="1.3"/><circle r="5" fill="#fff" stroke="#25435a"/><circle cy="-480" r="5" fill="#25435a"/>':''
+return '<svg xmlns="http://www.w3.org/2000/svg" width="'+pixels+'" height="'+pixels+'" viewBox="0 0 1024 1024" data-round="'+ix+'" data-opening="'+rnd(hole*fit)+'"><defs>'+defs+'</defs>'+bg+'<g transform="translate(512 512)"><g transform="rotate('+s.turn+') scale('+(s.reverse?-fit:fit)+' '+fit+')">'+out+'</g>'+numeral+guide+'</g></svg>'
+}
+
+
 // The colouring page is a view of the original SVG. Nothing in the project,
 // including the palette, background and random seed, is rewritten.
 // Dense hatching on some motifs simulates a solid colour. Use the existing
@@ -7097,6 +8144,7 @@ function createStudio(){
 // Full detail remains available without changing the colour drawing.
 function printDepth(s){
  const d=designs[s.style],level=s.depth;
+ if(isRound(s))return level;
  if(d.newFlat&&d.f2===4)return Math.ceil(level/3);
  switch(d.id){
   case 'split':return Math.ceil(level/18);
@@ -7134,6 +8182,19 @@ function coloringPage(s,uid,px,width,simplify=true){
  for(const el of doc.querySelectorAll('path,circle,rect,text')){
   if(el.closest('clipPath'))continue;
   const fill=el.getAttribute('fill')!=='none',w=Number(el.getAttribute('stroke-width'));
+  if(el.localName==='circle'&&el.closest('svg[data-round]')){
+   const r=+el.getAttribute('r');
+   // Rings have two borders. An annular background must keep the inner
+   // opening on the page, not turn into a line halfway across the band.
+   if(simplify&&(r<1.55*pen||(!fill&&w<.37*pen))){el.remove();continue}
+   if(!fill&&w>pen*(simplify?4:2)){
+    const inner=el.cloneNode(false);
+    inner.setAttribute('r',decimal(r-w/2));
+    el.setAttribute('r',decimal(r+w/2));
+    border(inner,pen);
+    el.parentNode.insertBefore(inner,el);
+   }
+  }
   const shape=el.getAttribute('d');
   if(lastRibbon&&shape===lastRibbon.shape&&el.previousElementSibling===lastRibbon.inside&&!fill&&w<=lastRibbon.width){
    // Highlights and bevels often repeat the same centreline several times.
@@ -7452,6 +8513,11 @@ function connectStudio(){
  $('flatMode').onclick=()=>{if(isSolid(state.style))switchMode(lastFlat)};
  $('solidMode').onclick=()=>{if(!isSolid(state.style))switchMode(lastSolid)};
  function adjacent(delta){
+  if(isRound(state)){
+   const i=(flatIds.indexOf(state.style)+delta+flatIds.length)%flatIds.length;
+   chooseStyle(flatIds[i],true);
+   return;
+  }
   const solid=isSolid(state.style),first=solid?solidStart:flatStart,count=solid?volumeCount:designs.length-flatStart;
   chooseStyle(first+(state.style-first+count+delta)%count);
  }
@@ -7481,9 +8547,10 @@ function updateMode(d){
   for(const id of ['cameraBox','surfaceBox','dragNote','backQuick'])$(id).hidden=!solid;
   for(const id of ['turnr','liner'])$(id).parentElement.hidden=solid;
  }
- $('field3').hidden=$('navigate3').hidden=!(solid||d.newFlat);
- if(!solid&&!d.newFlat)return;
- $('group3').textContent=solid?d.group+' · '+(d.idx+1)+' из '+volumeCount:'Гармония углов · '+(state.style-flatStart+1)+' из '+(designs.length-flatStart);
+ const round=isRound(state);
+ $('field3').hidden=$('navigate3').hidden=!(solid||d.newFlat||round);
+ if(!solid&&!d.newFlat&&!round)return;
+ $('group3').textContent=round?'Круглые · '+(flatIds.indexOf(state.style)+1)+' из '+flatIds.length:solid?d.group+' · '+(d.idx+1)+' из '+volumeCount:'Гармония углов · '+(state.style-flatStart+1)+' из '+(designs.length-flatStart);
  if(solid)$('surface').value=state.surface;
  const f=studioField(state.n,stepOf(state),ratioOf(state));
  $('field3').innerHTML=[['Синус',f.s],['Косинус',f.c],['Тангенс',f.t],['Котангенс',f.q]].map(([k,v])=>'<span>'+k+' <b>'+(v===null?'не определён':fmt(v,5))+'</b></span>').join('');
@@ -7565,6 +8632,10 @@ function readProject(raw){
   s[k]=u[k];
  }
  if(s.depth>designs[s.style].maxDepth)throw Error();
+ if(isLattice(s.style)&&u.roundDiameter!==undefined){
+  if(!validNum('diameter',u.roundDiameter))throw Error();
+  s.roundDiameter=u.roundDiameter;
+ }
  for(const k of ['grid','inscribe','follow','reverse','multi','border']){
   if(u[k]!==undefined&&typeof u[k]!=='boolean')throw Error();
   if(u[k]!==undefined)s[k]=u[k];
@@ -7593,7 +8664,7 @@ function syncColoring(){
   $(prefix+'Ink').setAttribute('aria-pressed',String(on));
   $(prefix+'Line').hidden=!on;
   $(prefix+'Width').value=String(inkWidth);
-  $(prefix+'Details').hidden=!on||printDepth(state)===state.depth;
+  $(prefix+'Details').hidden=!on||(!isRound(state)&&printDepth(state)===state.depth);
   $(prefix+'Simple').checked=simpleInk;
  }
 }
@@ -7601,10 +8672,10 @@ function syncColoring(){
 // slot identities rather than comparing HEX strings also covers blends and
 // two details that happen to have the same colour.
 let trackedState=null,activeColors=new Set();
-const colorTitle=i=>i<0?'Цвет фона':isLattice(state.style)&&i<2?(i?'Рамка':'Лучи'):'Цвет '+(i+1);
+const colorTitle=i=>i<0?'Цвет фона':isLattice(state.style)&&!isRound(state)&&i<2?(i?'Рамка':'Лучи'):'Цвет '+(i+1);
 function swatchUsage(s){
  const used=new Set();
- const colors=s.colors.map((color,i)=>Object.assign(new String(color),{
+ const colors=effectiveColors(s).map((color,i)=>Object.assign(new String(color),{
   [Symbol.toPrimitive](){used.add(i);return color}
  }));
  const svg=artwork({...s,colors},guides,'main');
@@ -7614,7 +8685,7 @@ function markSlots(s,used){
  activeColors=used;trackedState=s;
  chips.forEach((el,i)=>{
   el.disabled=!used.has(i);
-  el.title=colorTitle(i)+' · '+(el.disabled?'Не используется при этих настройках':godTip(s.colors[i]));
+  el.title=colorTitle(i)+' · '+(el.disabled?'Не используется при этих настройках':godTip(effectiveColors(s)[i]));
   el.setAttribute('aria-label',el.title);
  });
 }
@@ -7637,30 +8708,36 @@ function schedule(){
 function slider(key,v){
  const el=$(key+'r');el.value=v;el.style.setProperty('--pct',(el.value-el.min)/Math.max(1,el.max-el.min)*100+'%');
 }
+function tuneValue(key){
+ if(key==='diameter'&&isRound(state)&&isLattice(state.style)){
+  return state.roundDiameter??+roundArtwork(state,false,'',0,true).toFixed(4);
+ }
+ return state[key];
+}
 function display(key){
  if(key==='step')return state.step===null?fmt(stepOf(state),5):fmt(state.step,8);
  if(key==='k')return fixed(ratioOf(state));
- return fmt(state[key],4);
+ return fmt(tuneValue(key),4);
 }
 function refresh(editing=''){
  const d=designs[state.style],num=d.id==='numberNet';
  updateMode(d);syncColoring();
- const curling=isCurl(state.style);
- const depthName=curling?'Витки':state.style>=firstFractal&&state.style<firstStar?'Глубина':'Ряды';
- $('stepTitle').textContent=(d.solid||d.newFlat)?'Угол Бога':curling?'Угол завитка':'Угол шага';
+ const round=isRound(state),curling=!round&&isCurl(state.style);
+ const depthName=round?'Детали':curling?'Витки':state.style>=firstFractal&&state.style<firstStar?'Глубина':'Ряды';
+ $('stepTitle').textContent=(round||d.solid||d.newFlat)?'Угол Бога':curling?'Угол завитка':'Угол шага';
  $('step').setAttribute('aria-label',$('stepTitle').textContent);
  const coupled=usesTriple(state.style)||d.newFlat;
- const lattice=isLattice(state.style);
+ const lattice=isLattice(state.style),twoSlots=lattice&&!round;
  $('diameterr').parentElement.hidden=!lattice;
- $('diameterr').parentElement.title='Диаметр пустого круга в процентах от диаметра звезды по концам лучей';
+ $('diameterr').parentElement.title=round?'Диаметр отверстия в процентах от диаметра узора':'Диаметр пустого круга в процентах от диаметра звезды по концам лучей';
  const hole=state.style>=firstHollow&&state.style<endTriple;
- const spanName=d.solid?'Рельеф':hole?'Отверстие':'Размах';
+ const spanName=d.solid?'Рельеф':hole?'Отверстие':round?'Размер':'Размах';
  document.querySelector('label[for="span"]').textContent=spanName;
  $('span').setAttribute('aria-label',spanName);
  $('spanr').setAttribute('aria-label',spanName);
- $('span').parentElement.parentElement.title=d.solid?'Высота объёмного рисунка':hole?'Относительный размер отверстия в центре. При 100% берётся исходный размер.':'Ширина деталей и расстояние между ними';
- $('k').parentElement.parentElement.title=coupled?'Влияет на каждую вершину, наклон и изгиб внутри сектора.':'Коэффициент пропорций узора';
- $('stepTitle').parentElement.title=d.solid?'Задаёт шаг и форму деталей модели. Угол камеры настраивается отдельно.':curling?'Угол влияет на поворот и форму каждого завитка. Центры расположены равномерно.':coupled?'Поворачивает секторы и меняет форму всех деталей внутри каждого из них.':'Поворот от одного повтора к следующему';
+ $('span').parentElement.parentElement.title=d.solid?'Высота объёмного рисунка':round&&!hole?'Размер узора на листе':hole?'Относительный размер отверстия в центре. При 100% берётся исходный размер.':'Ширина деталей и расстояние между ними';
+ $('k').parentElement.parentElement.title=round?'Определяет радиусы и расположение кругов.':coupled?'Влияет на каждую вершину, наклон и изгиб внутри сектора.':'Коэффициент пропорций узора';
+ $('stepTitle').parentElement.title=round?'Меняет распределение кругов. Внешняя окружность остаётся замкнутой.':d.solid?'Задаёт шаг и форму деталей модели. Угол камеры настраивается отдельно.':curling?'Угол влияет на поворот и форму каждого завитка. Центры расположены равномерно.':coupled?'Поворачивает секторы и меняет форму всех деталей внутри каждого из них.':'Поворот от одного повтора к следующему';
  document.querySelector('label[for="depth"]').textContent=depthName;
  $('depth').setAttribute('aria-label',depthName);
  $('depthr').setAttribute('aria-label',depthName);
@@ -7670,7 +8747,8 @@ function refresh(editing=''){
  $('spanr').parentElement.hidden=!d.solid&&d.maxDepth===1;
  $('seedControl').hidden=d.id!=='kaleido';
  $('numOptions').hidden=!num;
- $('multiOpt').hidden=!isLine(d);
+ $('inscribe').parentElement.hidden=round;
+ $('multiOpt').hidden=round||!isLine(d);
  $('borderOpt').hidden=!hasFrame(state.style);
  $('nTitle').textContent=state.grid?'Начало серии':curling?'Число вихрей':'Число Бога';
  $('n').setAttribute('aria-label',$('nTitle').textContent);
@@ -7680,13 +8758,13 @@ function refresh(editing=''){
   if(cameraKeys.includes(key)&&!d.solid)continue;
   if(key==='diameter'&&!lattice)continue;
   if(key!==editing)$(key).value=display(key);
-  if($(key+'r'))slider(key,state[key]);
+  if($(key+'r'))slider(key,tuneValue(key));
  }
  $('dec').disabled=state.n===1;$('inc').disabled=state.n===108;
- $('tangent').textContent=(d.solid||d.newFlat)?'':('Тангенс '+tanText(stepOf(state)));
+ $('tangent').textContent=(round||d.solid||d.newFlat)?'':('Тангенс '+tanText(stepOf(state)));
  const manual=state.k!==null||state.step!==null;
  const name=numberNames.get(state.n);
- $('binding').hidden=state.style<firstSymmetry;
+ $('binding').hidden=!round&&state.style<firstSymmetry;
  $('binding').textContent=(name?name+' · ':'')+(manual?'Есть ручные правки':'По таблице');
  $('binding').title='Выбрать число Бога, угол и чудесное число';
  $('auto').classList.toggle('manual',manual);
@@ -7696,12 +8774,12 @@ function refresh(editing=''){
  const setIndex=godPalettes.findIndex(p=>equal(p.colors,state.colors));
  const material=metalPalettes.findIndex(p=>equal(p.colors,state.colors));
  $('palette').value=setIndex>=0?'god'+setIndex:material>=0?'metal'+material:equal(d.colors,state.colors)?state.style:designs.findIndex(d=>equal(d.colors,state.colors));
- $('swatches').classList.toggle('lattice',lattice);
+ $('swatches').classList.toggle('lattice',twoSlots);
  chips.forEach((el,i)=>{
-  el.hidden=lattice&&i>1;
-  el.style.background=state.colors[i];
-  el.style.setProperty('--chip',state.colors[i]);
-  if(lattice&&i<2)el.innerHTML='<i></i>'+colorTitle(i);
+  el.hidden=twoSlots&&i>1;
+  el.style.background=effectiveColors(state)[i];
+  el.style.setProperty('--chip',effectiveColors(state)[i]);
+  if(twoSlots&&i<2)el.innerHTML='<i></i>'+colorTitle(i);
   else if(el.childNodes.length)el.replaceChildren();
  });
  $('quickChip').style.background=state.bg;
@@ -7730,6 +8808,7 @@ function undo(back=true){
  to.push(state);state=from.pop();storeState();refresh();
 }
 function setValue(k,value){
+ if(k==='diameter'&&isRound(state))k='roundDiameter';
  state={...state,[k]:value};
  if(k==='n'){state.k=null;state.step=null;if(state.follow)state.bg=numberPaper(value)}
 }
@@ -7756,7 +8835,7 @@ for(const key of Object.keys(limits)){
   if(ev.key==='ArrowUp'||ev.key==='ArrowDown'){
    ev.preventDefault();
    const step=key==='k'?.01:key==='line'?.05:key==='diameter'?.5:1;
-   const v=(key==='k'?ratioOf(state):key==='step'?stepOf(state):state[key])+step*(ev.key==='ArrowUp'?1:-1);
+   const v=(key==='k'?ratioOf(state):key==='step'?stepOf(state):tuneValue(key))+step*(ev.key==='ArrowUp'?1:-1);
    el.value=fmt(clamp(v,limits[key][0],key==='depth'?designs[state.style].maxDepth:limits[key][1]),7);el.oninput();
   }
  };
@@ -7776,9 +8855,9 @@ $('auto').onclick=()=>{
 $('undo').onclick=()=>undo();$('redo').onclick=()=>undo(false);
 $('reset').onclick=()=>{setState(preset(state.style));fit();notice('Исходные параметры восстановлены')};
 $('shape').onchange=()=>chooseStyle(+$('shape').value);
-function chooseStyle(i){
+function chooseStyle(i,keepNumber=false){
  const next=preset(i);
- if($('lockN').checked)Object.assign(next,{n:state.n,step:state.step,k:state.k});
+ if(keepNumber||$('lockN').checked)Object.assign(next,{n:state.n,step:state.step,k:state.k});
  if(!isSolid(i))next.bg=next.follow?numberPaper(next.n):state.follow||isSolid(state.style)?'#ffffff':state.bg;
  if(isSolid(i)&&isSolid(state.style)){
   next.surface=state.surface;
@@ -7805,7 +8884,7 @@ $('palette').oninput=$('palette').onchange=()=>{
  if(pal)change({colors:pal.colors.slice()});
 };
 $('transparent').onchange=()=>change({transparent:$('transparent').checked});
-$('flip').onclick=()=>change({colors:state.colors.slice(0,5).reverse().concat(state.colors[5])});
+$('flip').onclick=()=>change({colors:effectiveColors(state).slice(0,5).reverse().concat(effectiveColors(state)[5])});
 // Sample without replacement. On refill keep the current pattern in the
 // next pool, but never let the last and first random choices be the same.
 let remaining=[],volumePool=[];
@@ -7865,7 +8944,7 @@ function shade(h,s,v){
 function colorDraft(){
  const temp=copy(state);
  if(chosen<0){temp.follow=false;temp.bg=selectedColor;temp.transparent=false}
- else temp.colors[chosen]=selectedColor;
+ else {temp.colors=effectiveColors(state).slice();temp.colors[chosen]=selectedColor}
  return temp;
 }
 function renderShade(){
@@ -7900,7 +8979,7 @@ function openColor(i){
  $('systemWell').hidden=touch;$('touchTip').hidden=!touch;
  show('colorDialog');
  $('colorDialog').querySelector('.colorBody').scrollTop=0;
- previewColor(i<0?state.bg:state.colors[i]);
+ previewColor(i<0?state.bg:effectiveColors(state)[i]);
 }
 chips.forEach((el,i)=>el.onclick=()=>openColor(i));
 $('backQuick').onclick=$('background').onclick=()=>openColor(-1);
@@ -8149,8 +9228,18 @@ async function paintLocalVectors(canvas,blob){
  if(doc.documentElement.localName!=='svg')throw Error('vector');
  const ctx=canvas.getContext('2d'),paths=new Map(),paints=new Map();
  const ref=url=>doc.getElementById(url.slice(5,-1));
- function paint(color){
+ function paint(color,node){
   if(!color.startsWith('url(#'))return color;
+  // The circular designs share gradient stops, but the gradient is
+  // defined in the bounding box of each circle, not in canvas coordinates.
+  const gradient=ref(color);
+  if(node.localName==='circle'&&gradient.localName==='radialGradient'&&gradient.getAttribute('gradientUnits')!=='userSpaceOnUse'){
+   const r=+node.getAttribute('r'),x=+node.getAttribute('cx')-r,y=+node.getAttribute('cy')-r;
+   const pos=(key,def)=>2*r*Number(gradient.getAttribute(key)??gradient.getAttribute(def)??.5);
+   const g=ctx.createRadialGradient(x+pos('fx','cx'),y+pos('fy','cy'),0,x+pos('cx'),y+pos('cy'),pos('r'));
+   for(const stop of gradient.children)g.addColorStop(+stop.getAttribute('offset'),stop.getAttribute('stop-color'));
+   return g;
+  }
   if(!paints.has(color)){
    const el=ref(color),v=key=>+el.getAttribute(key);
    const g=el.localName==='linearGradient'?
@@ -8208,10 +9297,10 @@ async function paintLocalVectors(canvas,blob){
   }else{
    const path=geometry(el);
    if(get('fill')&&get('fill')!=='none'){
-    ctx.fillStyle=paint(get('fill'));ctx.fill(path,get('fill-rule')||'nonzero');
+    ctx.fillStyle=paint(get('fill'),el);ctx.fill(path,get('fill-rule')||'nonzero');
    }
    if(get('stroke')&&get('stroke')!=='none'){
-    ctx.strokeStyle=paint(get('stroke'));ctx.lineWidth=+get('stroke-width')||1;ctx.stroke(path);
+    ctx.strokeStyle=paint(get('stroke'),el);ctx.lineWidth=+get('stroke-width')||1;ctx.stroke(path);
    }
   }
   ctx.restore();
@@ -8467,7 +9556,7 @@ function openGods(slot,single=false){
   slot=activeColors.has(preferred)?preferred:chips.findIndex((el,i)=>activeColors.has(i));
  }
  godTarget=slot;fromSingle=single;
- godStart=copy(state);
+ godStart=copy(state);godStart.colors=effectiveColors(state).slice();
  if(single&&selectedColor!==targetValueFromState(slot).toLowerCase()){
   if(slot===-1){godStart.follow=false;godStart.bg=selectedColor;godStart.transparent=false}
   else godStart.colors[slot]=selectedColor;
@@ -8479,7 +9568,7 @@ function openGods(slot,single=false){
  show('godDialog');
  $('godScroll').scrollTop=0;
 }
-function targetValueFromState(slot){return slot<0?state.bg:state.colors[slot]}
+function targetValueFromState(slot){return slot<0?state.bg:effectiveColors(state)[slot]}
 $('gods').onclick=()=>openGods();
 $('pickGod').onclick=()=>openGods(chosen,true);
 $('godSearch').oninput=filterGods;
