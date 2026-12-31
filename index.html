@@ -598,7 +598,7 @@ body.coloring #colorSettings .checkRow{margin:0}
  <div class="dialogHead"><h2>Как создать узор</h2><button data-close aria-label="Закрыть"><i data-i="x"></i></button></div>
  <div class="scroll helptext">
   <h3>Круглые узоры при числе Бога 1</h3>
-  <p>В разделе «Плоские» укажите число Бога 1. У всех 291 рисунка появится круглый вариант. Листайте их стрелками под названием. Чтобы выбирать рисунок из списка с теми же параметрами, включите «Сохранить N». Другие числа возвращают обычные варианты.</p>
+  <p>В разделе «Плоские» укажите число Бога 1. У 289 узоров появится круглый вариант. «Затмение» и «Числа Богов» сохраняют вид из версии 2.2.1. Стрелками под названием можно пролистать все 291 рисунок. Чтобы выбирать рисунок из списка с теми же параметрами, включите «Сохранить N». Другие числа возвращают обычные варианты.</p>
   <p>При угле 360° и чудесном числе 2 вы увидите исходный круглый узор. Радиусы и центры кругов зависят от синуса, косинуса, тангенса и котангенса долей угла. Сам котангенс 360° не определён. Для полного оборота используется предел выражения |ctg α| / (1 + |ctg α|), равный 1.</p>
   <h3>Объёмные рисунки</h3>
   <p>В разделе «Объёмные» выберите рисунок из списка или листайте его стрелками. При движении по рисунку влево и вправо камера поворачивается вокруг него, вверх и вниз меняется наклон. Нулевой наклон даёт вид сверху. Точные значения можно ввести в разделе «Камера и свет». После движения подождите, пока завершится прорисовка.</p>
@@ -654,7 +654,7 @@ body.coloring #colorSettings .checkRow{margin:0}
   <p>Для плоских узоров «Экспорт» сохраняет PNG для публикации или векторный SVG для печати. На компьютере нажмите «Сохранить PNG как…» или «Сохранить SVG как…» и укажите папку. Если браузер не поддерживает выбор пути, откроется ссылка с подсказкой.</p>
   <p>На телефоне нажмите «Подготовить PNG» или «Подготовить SVG». В окне «Рисунок готов» можно скачать файл или выбрать место через «Поделиться», если это меню доступно. Чтобы сохранить PNG через меню телефона, нажмите и удерживайте рисунок.</p>
   <p>Чтобы продолжить редактирование позже, выберите «Проект» → «Сохранить проект». Откройте сохранённый файл JSON через то же меню.</p>
-  <p class="shortcuts">Узор 108 · Версия 2.2.3<br>Ctrl + Z · Отменить &nbsp; &nbsp; Ctrl + Y · Повторить<br>Ctrl + S · Сохранить проект &nbsp; &nbsp; Ctrl + O · Открыть<br>Ctrl + E · Экспорт &nbsp; &nbsp; F1 · Справка</p>
+  <p class="shortcuts">Узор 108 · Версия 2.2.4<br>Ctrl + Z · Отменить &nbsp; &nbsp; Ctrl + Y · Повторить<br>Ctrl + S · Сохранить проект &nbsp; &nbsp; Ctrl + O · Открыть<br>Ctrl + E · Экспорт &nbsp; &nbsp; F1 · Справка</p>
  </div>
 </dialog>
 <dialog id="colorDialog" aria-label="Выбор цвета">
@@ -970,7 +970,7 @@ function numberBoard(s,guides,uid,pixels){
  let cells='';
  for(let i=0;i<25;i++){
   const config=tileState(s,i);
-  const tile=artwork({...config,boardCell:true},guides,uid+'c'+i+'_',cell);
+  const tile=artwork(config,guides,uid+'c'+i+'_',cell);
   cells+='<g transform="translate('+(i%5*cell)+' '+(Math.floor(i/5)*cell)+')">'+tile+'<rect width="'+cell+'" height="'+cell+'" fill="none" stroke="'+s.colors[0]+'" stroke-width="1.3"/></g>';
  }
  return '<svg xmlns="http://www.w3.org/2000/svg" width="'+pixels+'" height="'+pixels+'" viewBox="-12 -12 1024 1024">'+(s.transparent?'':'<rect x="-12" y="-12" width="1024" height="1024" fill="'+(s.follow?'#ffffff':s.bg)+'"/>')+cells+'</svg>';
@@ -7116,13 +7116,11 @@ const roundRecipes={
  "ice": [15, 14, "frost6"],
  "spiral": [16, 15, "tile16"],
  "trefoil": [17, 16, "rose3"],
- "eclipse": [18, 17, "eclipse9"],
  "halves": [19, 18, "moon8"],
  "hors": [20, 19, "bloom8"],
  "lada": [21, 20, "rays9"],
  "stribog": [22, 21, "shell7"],
  "vey": [23, 22, "strand12"],
- "numberNet": [24, 23, "nest9"],
  "rayNet": [25, 24, "sun24"],
  "seed": [26, 25, "rose6"],
  "wheel": [27, 26, "swathe10"],
@@ -7392,8 +7390,13 @@ const roundRecipes={
  "harmony107": [291, 506, "sparks18"]
 };
 const circlePalettes={405:['#241634','#7f3530','#db7926','#ffba39','#ffe784','#fff8d0'],442:['#142844','#ab3036','#f97729','#ffad47','#f9dd7d','#fff6c8'],438:['#152e35','#25684b','#709252','#dfba56','#ffd87a','#ffffe4']}
-function isRound(s){
+// All 291 single designs stay in the arrow sequence at N=1, including
+// eclipse and numberNet, which use the original engine at every N.
+function isSingleFlatOne(s){
  return s.n===1&&!s.grid&&!designs[s.style].solid;
+}
+function isRound(s){
+ return isSingleFlatOne(s)&&!!roundRecipes[designs[s.style].id];
 }
 function effectiveColors(s){
  const original=designs[s.style].colors,alternate=circlePalettes[s.style];
@@ -8131,9 +8134,8 @@ const out=arr.map(([x,y,r,f,w],index)=>{
 }).join('')
 const bg=s.transparent?'':'<rect width="1024" height="1024" fill="'+s.bg+'"/>'
 const fit=min(spread,498/(R+(detail>0?22:extraFrame?6:0)))
-const numeral=s.boardCell&&s.inscribe?'<circle r="86" fill="#ffffff"/><text x="0" y="40" font-family="Arial, sans-serif" text-anchor="middle" font-size="126" fill="#151923">1</text>':''
 const guide=guides?'<circle r="480" fill="none" stroke="#27555f" stroke-width="1.3"/><circle r="5" fill="#fff" stroke="#25435a"/><circle cy="-480" r="5" fill="#25435a"/>':''
-return '<svg xmlns="http://www.w3.org/2000/svg" width="'+pixels+'" height="'+pixels+'" viewBox="0 0 1024 1024" data-round="'+ix+'" data-opening="'+rnd(hole*fit)+'"><defs>'+defs+'</defs>'+bg+'<g transform="translate(512 512)"><g transform="rotate('+s.turn+') scale('+(s.reverse?-fit:fit)+' '+fit+')">'+out+'</g>'+numeral+guide+'</g></svg>'
+return '<svg xmlns="http://www.w3.org/2000/svg" width="'+pixels+'" height="'+pixels+'" viewBox="0 0 1024 1024" data-round="'+ix+'" data-opening="'+rnd(hole*fit)+'"><defs>'+defs+'</defs>'+bg+'<g transform="translate(512 512)"><g transform="rotate('+s.turn+') scale('+(s.reverse?-fit:fit)+' '+fit+')">'+out+'</g>'+guide+'</g></svg>'
 }
 
 
@@ -8513,7 +8515,7 @@ function connectStudio(){
  $('flatMode').onclick=()=>{if(isSolid(state.style))switchMode(lastFlat)};
  $('solidMode').onclick=()=>{if(!isSolid(state.style))switchMode(lastSolid)};
  function adjacent(delta){
-  if(isRound(state)){
+  if(isSingleFlatOne(state)){
    const i=(flatIds.indexOf(state.style)+delta+flatIds.length)%flatIds.length;
    chooseStyle(flatIds[i],true);
    return;
@@ -8547,10 +8549,12 @@ function updateMode(d){
   for(const id of ['cameraBox','surfaceBox','dragNote','backQuick'])$(id).hidden=!solid;
   for(const id of ['turnr','liner'])$(id).parentElement.hidden=solid;
  }
- const round=isRound(state);
- $('field3').hidden=$('navigate3').hidden=!(solid||d.newFlat||round);
- if(!solid&&!d.newFlat&&!round)return;
- $('group3').textContent=round?'Круглые · '+(flatIds.indexOf(state.style)+1)+' из '+flatIds.length:solid?d.group+' · '+(d.idx+1)+' из '+volumeCount:'Гармония углов · '+(state.style-flatStart+1)+' из '+(designs.length-flatStart);
+ const single=isSingleFlatOne(state),round=isRound(state);
+ $('navigate3').hidden=!(solid||d.newFlat||single);
+ $('field3').hidden=!(solid||d.newFlat||round);
+ if($('navigate3').hidden)return;
+ $('group3').textContent=single?(round?'Круглые · ':'Плоские · ')+(flatIds.indexOf(state.style)+1)+' из '+flatIds.length:solid?d.group+' · '+(d.idx+1)+' из '+volumeCount:'Гармония углов · '+(state.style-flatStart+1)+' из '+(designs.length-flatStart);
+ if($('field3').hidden)return;
  if(solid)$('surface').value=state.surface;
  const f=studioField(state.n,stepOf(state),ratioOf(state));
  $('field3').innerHTML=[['Синус',f.s],['Косинус',f.c],['Тангенс',f.t],['Котангенс',f.q]].map(([k,v])=>'<span>'+k+' <b>'+(v===null?'не определён':fmt(v,5))+'</b></span>').join('');
